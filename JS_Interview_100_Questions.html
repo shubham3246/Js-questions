@@ -1,0 +1,3166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Top 100 JavaScript Interview Questions & Answers (1–2 Years Experience)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #1a1a2e;
+    background: #f4f6fb;
+    padding: 20px;
+  }
+  .cover {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+    color: white;
+    padding: 60px 40px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    text-align: center;
+  }
+  .cover h1 { font-size: 32px; font-weight: 800; margin-bottom: 12px; }
+  .cover p { font-size: 16px; opacity: 0.8; margin-top: 8px; }
+  .cover .badge {
+    display: inline-block;
+    background: #e94560;
+    color: white;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+  .toc {
+    background: white;
+    border-radius: 10px;
+    padding: 24px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+  }
+  .toc h2 { font-size: 18px; color: #0f3460; margin-bottom: 16px; border-bottom: 2px solid #e94560; padding-bottom: 8px; }
+  .toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; }
+  .toc-item { font-size: 12px; color: #555; padding: 3px 0; }
+  .toc-item span { color: #0f3460; font-weight: 600; }
+  .section-header {
+    background: linear-gradient(90deg, #0f3460, #16213e);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 8px;
+    margin: 30px 0 16px;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+  .qa-card {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+  .question {
+    background: #0f3460;
+    color: white;
+    padding: 14px 20px;
+    font-weight: 700;
+    font-size: 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .qnum {
+    background: #e94560;
+    color: white;
+    border-radius: 50%;
+    min-width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    margin-top: -1px;
+  }
+  .answer {
+    padding: 18px 22px;
+    color: #2c2c54;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .answer p { margin-bottom: 10px; }
+  .answer p:last-child { margin-bottom: 0; }
+  pre {
+    background: #1a1a2e;
+    color: #a8d8ea;
+    padding: 14px 16px;
+    border-radius: 6px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    overflow-x: auto;
+    margin: 12px 0;
+    line-height: 1.6;
+  }
+  .keyword { color: #e94560; }
+  .string { color: #b8f2b1; }
+  .comment { color: #7f8c8d; font-style: italic; }
+  .followup {
+    background: #fff8e1;
+    border-left: 4px solid #f39c12;
+    padding: 10px 16px;
+    margin-top: 12px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+  }
+  .followup strong { color: #e67e22; display: block; margin-bottom: 4px; }
+  .tip {
+    background: #e8f5e9;
+    border-left: 4px solid #27ae60;
+    padding: 10px 16px;
+    margin-top: 10px;
+    border-radius: 0 6px 6px 0;
+    font-size: 13px;
+    color: #1e8449;
+  }
+  .tip strong { display: block; margin-bottom: 4px; }
+  b { color: #0f3460; }
+  @media print {
+    body { background: white; padding: 0; }
+    .qa-card { box-shadow: none; border: 1px solid #ddd; }
+    .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .section-header { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="badge">Interview Prep Guide</div>
+  <h1>🚀 Top 100 JavaScript Interview Q&amp;A</h1>
+  <p>For 1–2 Years Experience Frontend Developers</p>
+  <p style="margin-top:16px; font-size:13px; opacity:0.6;">Curated by a 5-Year Experienced Frontend Guide · Real interview-style answers with examples</p>
+</div>
+
+<!-- ===================== SECTION 1 ===================== -->
+<div class="section-header">📌 Section 1: Core JavaScript Fundamentals (Q1–Q20)</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">1</span> What is the difference between var, let, and const?</div>
+  <div class="answer">
+    <p>Great question — this is one of the most basic but important things to get right. So basically, <b>var</b> is the old way of declaring variables. It's function-scoped, not block-scoped, and it gets hoisted to the top of its function with the value <code>undefined</code>. This can cause really unexpected bugs.</p>
+    <p><b>let</b> and <b>const</b> were introduced in ES6. They're both block-scoped, meaning they only exist within the nearest pair of curly braces. The difference between them is that <b>let</b> allows reassignment, while <b>const</b> doesn't — though for objects/arrays declared with const, you can still mutate the contents, you just can't reassign the variable itself.</p>
+<pre>
+var x = 10;
+if (true) {
+  var x = 20;  <span class="comment">// same variable! overwrites outer x</span>
+  console.log(x); <span class="comment">// 20</span>
+}
+console.log(x); <span class="comment">// 20 — var leaked out of the block</span>
+
+let y = 10;
+if (true) {
+  let y = 20; <span class="comment">// different variable, block-scoped</span>
+}
+console.log(y); <span class="comment">// 10 — unaffected</span>
+
+const obj = { name: "John" };
+obj.name = "Jane"; <span class="comment">// ✅ allowed — mutating content</span>
+obj = {};          <span class="comment">// ❌ TypeError — reassignment not allowed</span>
+</pre>
+    <div class="tip"><strong>💡 Best Practice:</strong> Always use <code>const</code> by default. Use <code>let</code> when you know the value will change. Never use <code>var</code> in modern code.</div>
+    <div class="followup"><strong>🔁 Follow-up: What is hoisting?</strong> Hoisting is JS's behavior of moving declarations to the top of their scope. <code>var</code> declarations are hoisted and initialized with <code>undefined</code>. <code>let</code> and <code>const</code> are hoisted too but stay in a "Temporal Dead Zone" — accessing them before declaration throws a ReferenceError.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">2</span> Explain closures in JavaScript with an example.</div>
+  <div class="answer">
+    <p>A closure is when an inner function has access to the variables of its outer function even after the outer function has finished executing. Basically, the inner function "closes over" the outer function's scope.</p>
+    <p>A classic real-world example is a counter:</p>
+<pre>
+function makeCounter() {
+  let count = 0; <span class="comment">// this is "closed over"</span>
+  return function() {
+    count++;
+    return count;
+  };
+}
+
+const counter = makeCounter();
+console.log(counter()); <span class="comment">// 1</span>
+console.log(counter()); <span class="comment">// 2</span>
+console.log(counter()); <span class="comment">// 3</span>
+</pre>
+    <p>Even though <code>makeCounter</code> has returned, <code>count</code> is still alive because the returned function holds a reference to it. Each call to <code>counter()</code> increments the same <code>count</code>.</p>
+    <div class="followup"><strong>🔁 Follow-up: Where are closures actually used in real projects?</strong> All the time! In event handlers, callback functions, module patterns, memoization, setTimeout loops, React's useState hooks internally — closures are everywhere in JavaScript.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">3</span> What is the difference between == and ===?</div>
+  <div class="answer">
+    <p><b>==</b> is the loose equality operator — it compares values after performing type coercion. <b>===</b> is the strict equality operator — it compares both value AND type, with no coercion.</p>
+<pre>
+console.log(0 == false);   <span class="comment">// true — because false coerces to 0</span>
+console.log(0 === false);  <span class="comment">// false — different types (number vs boolean)</span>
+console.log("5" == 5);    <span class="comment">// true — string "5" coerces to number 5</span>
+console.log("5" === 5);   <span class="comment">// false — different types</span>
+console.log(null == undefined);  <span class="comment">// true — special case</span>
+console.log(null === undefined); <span class="comment">// false</span>
+</pre>
+    <div class="tip"><strong>💡 Best Practice:</strong> Always use <code>===</code> unless you have a very specific reason to use <code>==</code>. Coercion rules are confusing and lead to bugs.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">4</span> What are the data types in JavaScript?</div>
+  <div class="answer">
+    <p>JavaScript has 8 data types total. 7 are <b>primitives</b> and 1 is a non-primitive:</p>
+    <p><b>Primitives:</b> String, Number, BigInt, Boolean, undefined, null, Symbol</p>
+    <p><b>Non-primitive:</b> Object (which includes arrays, functions, dates, etc.)</p>
+<pre>
+typeof "hello"        <span class="comment">// "string"</span>
+typeof 42             <span class="comment">// "number"</span>
+typeof true           <span class="comment">// "boolean"</span>
+typeof undefined      <span class="comment">// "undefined"</span>
+typeof null           <span class="comment">// "object" ← famous JS bug!</span>
+typeof Symbol()       <span class="comment">// "symbol"</span>
+typeof 9007199254740993n <span class="comment">// "bigint"</span>
+typeof {}             <span class="comment">// "object"</span>
+typeof []             <span class="comment">// "object" ← arrays are objects!</span>
+typeof function(){}   <span class="comment">// "function"</span>
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: How do you check if something is an array?</strong> Use <code>Array.isArray(value)</code> — because <code>typeof []</code> returns "object", which isn't helpful.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">5</span> What is the difference between null and undefined?</div>
+  <div class="answer">
+    <p><b>undefined</b> means a variable has been declared but not yet assigned a value — it's the default state. <b>null</b> is an intentional absence of value — it's something you explicitly assign to say "this has no value."</p>
+<pre>
+let a;
+console.log(a); <span class="comment">// undefined — declared but not assigned</span>
+
+let b = null;
+console.log(b); <span class="comment">// null — explicitly set to "no value"</span>
+
+console.log(typeof undefined); <span class="comment">// "undefined"</span>
+console.log(typeof null);      <span class="comment">// "object" — historic JS bug</span>
+
+console.log(null == undefined);  <span class="comment">// true</span>
+console.log(null === undefined); <span class="comment">// false</span>
+</pre>
+    <p>Think of it like this: <code>undefined</code> is "the box doesn't have anything in it yet," and <code>null</code> is "I've deliberately put nothing in this box."</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">6</span> What is hoisting in JavaScript?</div>
+  <div class="answer">
+    <p>Hoisting is JavaScript's default behavior of moving declarations to the top of their scope before code execution. It's important to understand that only the <b>declaration</b> is hoisted, not the initialization.</p>
+<pre>
+console.log(name); <span class="comment">// undefined — hoisted, but not initialized</span>
+var name = "John";
+
+<span class="comment">// Same as JS seeing:</span>
+var name;          <span class="comment">// declaration hoisted</span>
+console.log(name); <span class="comment">// undefined</span>
+name = "John";     <span class="comment">// initialization stays here</span>
+
+<span class="comment">// Function declarations are fully hoisted:</span>
+greet(); <span class="comment">// Works! "Hello"</span>
+function greet() { console.log("Hello"); }
+
+<span class="comment">// Function expressions are NOT fully hoisted:</span>
+sayBye(); <span class="comment">// ❌ TypeError — sayBye is not a function</span>
+var sayBye = function() { console.log("Bye"); };
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: What about let and const hoisting?</strong> They ARE technically hoisted but they are NOT initialized. They sit in a "Temporal Dead Zone" (TDZ) from the start of the block until the declaration is reached. Accessing them in the TDZ throws a ReferenceError.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">7</span> What is the Temporal Dead Zone (TDZ)?</div>
+  <div class="answer">
+    <p>The Temporal Dead Zone is the period between when a <code>let</code> or <code>const</code> variable enters scope (the block starts) and when it's actually declared. If you try to access the variable during this period, you get a ReferenceError.</p>
+<pre>
+{
+  <span class="comment">// TDZ starts here for 'x'</span>
+  console.log(x); <span class="comment">// ❌ ReferenceError: Cannot access 'x' before initialization</span>
+  let x = 5;      <span class="comment">// TDZ ends here</span>
+  console.log(x); <span class="comment">// ✅ 5</span>
+}
+</pre>
+    <p>This is actually a good thing — it helps catch bugs where you accidentally use a variable before defining it. <code>var</code> would just silently give you <code>undefined</code> instead.</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">8</span> What is the difference between function declaration and function expression?</div>
+  <div class="answer">
+    <p>A <b>function declaration</b> uses the <code>function</code> keyword as a statement. It's fully hoisted — you can call it before it appears in the code. A <b>function expression</b> assigns a function to a variable. It's NOT fully hoisted — you can only call it after the assignment.</p>
+<pre>
+<span class="comment">// Function Declaration</span>
+greet("Alice"); <span class="comment">// ✅ Works — hoisted</span>
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+<span class="comment">// Function Expression</span>
+sayHi("Bob"); <span class="comment">// ❌ TypeError — not hoisted</span>
+const sayHi = function(name) {
+  return `Hi, ${name}!`;
+};
+
+<span class="comment">// Arrow Function Expression (also not hoisted)</span>
+const add = (a, b) => a + b;
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: What are arrow functions and how are they different?</strong> Arrow functions don't have their own <code>this</code>, don't have <code>arguments</code> object, and can't be used as constructors. They inherit <code>this</code> from the surrounding lexical scope.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">9</span> How does 'this' work in JavaScript?</div>
+  <div class="answer">
+    <p><code>this</code> refers to the object that is currently executing the function — but what "currently" means depends on HOW the function is called, not where it's defined.</p>
+<pre>
+<span class="comment">// 1. Method call — 'this' is the object before the dot</span>
+const person = {
+  name: "Alice",
+  greet() { console.log(this.name); }
+};
+person.greet(); <span class="comment">// "Alice"</span>
+
+<span class="comment">// 2. Regular function call — 'this' is undefined (strict) or global</span>
+function show() { console.log(this); }
+show(); <span class="comment">// Window (browser) or global (Node)</span>
+
+<span class="comment">// 3. Arrow function — 'this' is inherited from outer scope</span>
+const obj = {
+  name: "Bob",
+  greet: () => { console.log(this.name); }
+};
+obj.greet(); <span class="comment">// undefined — arrow doesn't bind its own 'this'</span>
+
+<span class="comment">// 4. Explicit binding with call/apply/bind</span>
+function introduce() { console.log(this.name); }
+introduce.call({ name: "Carol" }); <span class="comment">// "Carol"</span>
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: What is the difference between call, apply, and bind?</strong> All three let you explicitly set <code>this</code>. <code>call</code> invokes immediately with args listed out, <code>apply</code> invokes immediately with args as an array, and <code>bind</code> returns a new function with <code>this</code> permanently bound.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">10</span> What is the scope chain?</div>
+  <div class="answer">
+    <p>When JavaScript looks up a variable, it starts in the current scope. If it can't find it there, it goes up to the parent scope, then the parent's parent, all the way up to the global scope. This chain of scopes is called the scope chain.</p>
+<pre>
+let globalVar = "I'm global";
+
+function outer() {
+  let outerVar = "I'm outer";
+
+  function inner() {
+    let innerVar = "I'm inner";
+    console.log(innerVar);  <span class="comment">// found in own scope</span>
+    console.log(outerVar);  <span class="comment">// found in parent scope (closure)</span>
+    console.log(globalVar); <span class="comment">// found in global scope</span>
+  }
+  inner();
+}
+outer();
+</pre>
+    <p>If a variable isn't found anywhere in the chain, JavaScript throws a <code>ReferenceError</code>.</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">11</span> What is type coercion in JavaScript?</div>
+  <div class="answer">
+    <p>Type coercion is when JavaScript automatically converts one data type to another during an operation. It can be implicit (done by JS automatically) or explicit (done by you).</p>
+<pre>
+<span class="comment">// Implicit coercion</span>
+console.log("5" + 3);   <span class="comment">// "53" — number coerced to string</span>
+console.log("5" - 3);   <span class="comment">// 2 — string coerced to number</span>
+console.log(true + 1);  <span class="comment">// 2 — true coerces to 1</span>
+console.log(false + ""); <span class="comment">// "false" — boolean to string</span>
+console.log([] + []);   <span class="comment">// "" — both become empty strings</span>
+console.log([] + {});   <span class="comment">// "[object Object]"</span>
+
+<span class="comment">// Explicit coercion</span>
+Number("42");    <span class="comment">// 42</span>
+String(42);      <span class="comment">// "42"</span>
+Boolean(0);      <span class="comment">// false</span>
+parseInt("10px"); <span class="comment">// 10</span>
+</pre>
+    <div class="tip"><strong>💡 Tip:</strong> The <code>+</code> operator is the tricky one — it prefers string concatenation if either operand is a string. <code>-</code>, <code>*</code>, <code>/</code> always convert to numbers.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">12</span> What are truthy and falsy values?</div>
+  <div class="answer">
+    <p>In a boolean context (like an if statement), every value in JavaScript is either "truthy" or "falsy." There are only <b>6 falsy values</b> in JS — everything else is truthy.</p>
+<pre>
+<span class="comment">// The 6 falsy values:</span>
+false
+0          <span class="comment">// also -0 and 0n (BigInt zero)</span>
+""         <span class="comment">// empty string</span>
+null
+undefined
+NaN
+
+<span class="comment">// Common truthy "surprises":</span>
+Boolean([]);     <span class="comment">// true — empty array is truthy!</span>
+Boolean({});     <span class="comment">// true — empty object is truthy!</span>
+Boolean("0");   <span class="comment">// true — non-empty string, even "false"</span>
+Boolean(-1);    <span class="comment">// true — any non-zero number</span>
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: How would you use this in real code?</strong> A very common pattern is <code>if (user &amp;&amp; user.name)</code> — this checks that user exists (truthy) AND has a name before accessing it, preventing TypeError.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">13</span> Explain the event loop and the call stack.</div>
+  <div class="answer">
+    <p>This is how JavaScript handles asynchronous operations despite being single-threaded. The <b>call stack</b> is where synchronous code executes — it's a LIFO stack of function calls. When you call a function, it goes on the stack; when it returns, it comes off.</p>
+    <p>The <b>event loop</b> constantly checks: "Is the call stack empty? If yes, is there anything in the callback queue (task queue or microtask queue)?" If there is, it moves that callback onto the stack to execute.</p>
+<pre>
+console.log("1 - Start");
+
+setTimeout(() => {
+  console.log("3 - setTimeout callback");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("2 - Promise microtask");
+});
+
+console.log("4 - End");
+
+<span class="comment">// Output order:</span>
+<span class="comment">// 1 - Start</span>
+<span class="comment">// 4 - End</span>
+<span class="comment">// 2 - Promise microtask   ← microtask queue runs first</span>
+<span class="comment">// 3 - setTimeout callback ← macrotask runs after</span>
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: What is the difference between microtask and macrotask?</strong> Microtasks (Promises, queueMicrotask, MutationObserver) have higher priority — the entire microtask queue drains before the next macrotask (setTimeout, setInterval, I/O, UI rendering) runs.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">14</span> What are Promises in JavaScript?</div>
+  <div class="answer">
+    <p>A Promise is an object representing the eventual completion (or failure) of an asynchronous operation. It has three states: <b>pending</b>, <b>fulfilled</b>, and <b>rejected</b>.</p>
+<pre>
+<span class="comment">// Creating a promise</span>
+const fetchData = new Promise((resolve, reject) => {
+  setTimeout(() => {
+    const success = true;
+    if (success) {
+      resolve({ data: "User data" });
+    } else {
+      reject(new Error("Something went wrong"));
+    }
+  }, 1000);
+});
+
+<span class="comment">// Consuming a promise</span>
+fetchData
+  .then(result => console.log(result.data))  <span class="comment">// "User data"</span>
+  .catch(err => console.error(err.message))
+  .finally(() => console.log("Done!"));
+
+<span class="comment">// Promise combinators</span>
+Promise.all([p1, p2, p3]);     <span class="comment">// waits for ALL, fails if any fails</span>
+Promise.allSettled([p1, p2]);  <span class="comment">// waits for ALL, reports each result</span>
+Promise.race([p1, p2]);        <span class="comment">// resolves/rejects with first settled</span>
+Promise.any([p1, p2]);         <span class="comment">// resolves with first fulfilled</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">15</span> What is async/await and how does it work?</div>
+  <div class="answer">
+    <p>async/await is syntactic sugar over Promises that makes asynchronous code look and behave like synchronous code. It makes it much easier to read and write. An <code>async</code> function always returns a Promise. Inside it, <code>await</code> pauses execution until the Promise settles.</p>
+<pre>
+<span class="comment">// Without async/await (Promise chaining)</span>
+function loadUser() {
+  return fetch('/api/user')
+    .then(res => res.json())
+    .then(user => fetch(`/api/posts/${user.id}`))
+    .then(res => res.json())
+    .catch(err => console.error(err));
+}
+
+<span class="comment">// With async/await — much cleaner!</span>
+async function loadUser() {
+  try {
+    const res = await fetch('/api/user');
+    const user = await res.json();
+    const postsRes = await fetch(`/api/posts/${user.id}`);
+    const posts = await postsRes.json();
+    return posts;
+  } catch (err) {
+    console.error(err);
+  }
+}
+</pre>
+    <div class="tip"><strong>💡 Tip:</strong> Always wrap <code>await</code> calls in try/catch to handle errors. Or use the pattern <code>const [data, err] = await somePromise.then(d => [d, null]).catch(e => [null, e])</code> for cleaner error handling.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">16</span> What is the difference between synchronous and asynchronous code?</div>
+  <div class="answer">
+    <p><b>Synchronous</b> code executes line by line, and each line waits for the previous one to finish. <b>Asynchronous</b> code allows certain operations (like network requests or timers) to run in the background without blocking the rest of the code.</p>
+<pre>
+<span class="comment">// Synchronous — blocks execution</span>
+console.log("A");
+console.log("B");
+console.log("C");
+<span class="comment">// Output: A, B, C (always in order)</span>
+
+<span class="comment">// Asynchronous — non-blocking</span>
+console.log("A");
+setTimeout(() => console.log("B"), 0);
+console.log("C");
+<span class="comment">// Output: A, C, B</span>
+<span class="comment">// "B" goes to callback queue, "C" runs first</span>
+</pre>
+    <p>JavaScript is single-threaded but handles async operations through the browser's Web APIs (like timers, fetch), the callback queue, and the event loop.</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">17</span> What is a callback function? What is callback hell?</div>
+  <div class="answer">
+    <p>A callback is a function passed as an argument to another function, to be called later. It's the oldest way of handling async in JavaScript. <b>Callback hell</b> (also called "pyramid of doom") is when you have many nested callbacks, making the code hard to read and maintain.</p>
+<pre>
+<span class="comment">// Callback hell example:</span>
+getUser(userId, function(user) {
+  getPosts(user.id, function(posts) {
+    getComments(posts[0].id, function(comments) {
+      getLikes(comments[0].id, function(likes) {
+        <span class="comment">// Getting harder to read and maintain...</span>
+        console.log(likes);
+      }, handleError);
+    }, handleError);
+  }, handleError);
+}, handleError);
+
+<span class="comment">// Modern solution — async/await</span>
+async function getData() {
+  const user = await getUser(userId);
+  const posts = await getPosts(user.id);
+  const comments = await getComments(posts[0].id);
+  const likes = await getLikes(comments[0].id);
+  console.log(likes);
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">18</span> What is the spread operator and rest parameter?</div>
+  <div class="answer">
+    <p>They both use <code>...</code> syntax but do opposite things. <b>Spread</b> expands an iterable (like an array) into individual elements. <b>Rest</b> collects multiple elements into an array. Context determines which is which.</p>
+<pre>
+<span class="comment">// SPREAD — expands values</span>
+const arr1 = [1, 2, 3];
+const arr2 = [...arr1, 4, 5]; <span class="comment">// [1, 2, 3, 4, 5]</span>
+
+const obj1 = { a: 1, b: 2 };
+const obj2 = { ...obj1, c: 3 }; <span class="comment">// { a: 1, b: 2, c: 3 }</span>
+
+Math.max(...arr1); <span class="comment">// 3 — spread into function args</span>
+
+<span class="comment">// REST — collects values into array</span>
+function sum(...numbers) { <span class="comment">// collects all args into array</span>
+  return numbers.reduce((total, n) => total + n, 0);
+}
+sum(1, 2, 3, 4); <span class="comment">// 10</span>
+
+function first(a, b, ...rest) {
+  console.log(a);    <span class="comment">// 1</span>
+  console.log(b);    <span class="comment">// 2</span>
+  console.log(rest); <span class="comment">// [3, 4, 5]</span>
+}
+first(1, 2, 3, 4, 5);
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">19</span> What is destructuring in JavaScript?</div>
+  <div class="answer">
+    <p>Destructuring is a syntax that lets you unpack values from arrays or properties from objects into separate variables. It makes code much cleaner and more readable.</p>
+<pre>
+<span class="comment">// Array destructuring</span>
+const [first, second, ...rest] = [1, 2, 3, 4, 5];
+console.log(first);  <span class="comment">// 1</span>
+console.log(second); <span class="comment">// 2</span>
+console.log(rest);   <span class="comment">// [3, 4, 5]</span>
+
+<span class="comment">// Object destructuring</span>
+const user = { name: "Alice", age: 25, role: "admin" };
+const { name, age, role = "user" } = user; <span class="comment">// default value for role</span>
+
+<span class="comment">// Rename while destructuring</span>
+const { name: userName } = user;
+console.log(userName); <span class="comment">// "Alice"</span>
+
+<span class="comment">// Nested destructuring</span>
+const { address: { city } } = { address: { city: "Delhi" } };
+
+<span class="comment">// In function parameters — very common in React!</span>
+function greet({ name, age }) {
+  return `${name} is ${age}`;
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">20</span> What are template literals?</div>
+  <div class="answer">
+    <p>Template literals (introduced in ES6) are strings enclosed in backticks (<code>` `</code>) instead of quotes. They support multi-line strings and embedded expressions using <code>${expression}</code>.</p>
+<pre>
+const name = "Alice";
+const age = 25;
+
+<span class="comment">// Old way</span>
+console.log("Hello, " + name + "! You are " + age + " years old.");
+
+<span class="comment">// Template literal</span>
+console.log(`Hello, ${name}! You are ${age} years old.`);
+
+<span class="comment">// Can embed any expression</span>
+console.log(`2 + 2 = ${2 + 2}`);
+console.log(`Is adult: ${age >= 18 ? 'Yes' : 'No'}`);
+
+<span class="comment">// Multi-line strings (no \n needed!)</span>
+const html = `
+  &lt;div&gt;
+    &lt;h1&gt;${name}&lt;/h1&gt;
+    &lt;p&gt;Age: ${age}&lt;/p&gt;
+  &lt;/div&gt;
+`;
+</pre>
+  </div>
+</div>
+
+<!-- ===================== SECTION 2 ===================== -->
+<div class="section-header">📌 Section 2: Arrays, Objects & ES6+ (Q21–Q40)</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">21</span> What is the difference between map(), filter(), and reduce()?</div>
+  <div class="answer">
+    <p>These are the three most important array methods for frontend devs. <b>map()</b> transforms each element and returns a new array of the same length. <b>filter()</b> returns a new array with only the elements that pass a test. <b>reduce()</b> reduces an array to a single value by applying a function cumulatively.</p>
+<pre>
+const numbers = [1, 2, 3, 4, 5];
+
+<span class="comment">// map — transforms each element</span>
+const doubled = numbers.map(n => n * 2); <span class="comment">// [2, 4, 6, 8, 10]</span>
+
+<span class="comment">// filter — keeps elements that pass test</span>
+const evens = numbers.filter(n => n % 2 === 0); <span class="comment">// [2, 4]</span>
+
+<span class="comment">// reduce — accumulates to single value</span>
+const sum = numbers.reduce((acc, n) => acc + n, 0); <span class="comment">// 15</span>
+
+<span class="comment">// Real world: chaining</span>
+const result = numbers
+  .filter(n => n > 2)      <span class="comment">// [3, 4, 5]</span>
+  .map(n => n * 10)         <span class="comment">// [30, 40, 50]</span>
+  .reduce((a, b) => a + b, 0); <span class="comment">// 120</span>
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: When would you use forEach instead of map?</strong> Use <code>forEach</code> when you just need side effects (like logging or updating DOM) and don't need a new array back. Use <code>map</code> when you need the transformed array.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">22</span> What is the difference between shallow copy and deep copy?</div>
+  <div class="answer">
+    <p>A <b>shallow copy</b> creates a new object but doesn't recursively copy nested objects — they still share the same reference. A <b>deep copy</b> creates a completely independent clone of the entire structure, including nested objects.</p>
+<pre>
+const original = { name: "Alice", address: { city: "Delhi" } };
+
+<span class="comment">// Shallow copy — nested objects still shared</span>
+const shallow = { ...original };
+shallow.name = "Bob";         <span class="comment">// ✅ original.name unchanged</span>
+shallow.address.city = "Mumbai"; <span class="comment">// ❌ original.address.city also changes!</span>
+
+<span class="comment">// Deep copy methods:</span>
+
+<span class="comment">// 1. JSON method (simple, but loses functions, Date, undefined)</span>
+const deep1 = JSON.parse(JSON.stringify(original));
+
+<span class="comment">// 2. structuredClone (modern, recommended)</span>
+const deep2 = structuredClone(original);
+
+<span class="comment">// 3. Lodash _.cloneDeep (for complex objects)</span>
+const deep3 = _.cloneDeep(original);
+</pre>
+    <div class="tip"><strong>💡 Tip:</strong> <code>structuredClone()</code> is now available natively in browsers and Node.js and is the best modern approach to deep cloning.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">23</span> How does 'Object.freeze()' work?</div>
+  <div class="answer">
+    <p><code>Object.freeze()</code> makes an object immutable — you can't add, delete, or modify its properties. However, it's a <b>shallow freeze</b>. Nested objects can still be mutated.</p>
+<pre>
+const config = Object.freeze({
+  apiUrl: "https://api.example.com",
+  timeout: 5000,
+  settings: { theme: "dark" }
+});
+
+config.apiUrl = "changed";    <span class="comment">// ❌ silently ignored (or TypeError in strict mode)</span>
+config.newProp = "test";      <span class="comment">// ❌ silently ignored</span>
+delete config.timeout;         <span class="comment">// ❌ silently ignored</span>
+
+config.settings.theme = "light"; <span class="comment">// ✅ works! shallow freeze, nested object not frozen</span>
+
+console.log(Object.isFrozen(config)); <span class="comment">// true</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">24</span> What are array methods: find(), findIndex(), some(), every()?</div>
+  <div class="answer">
+    <p>All four iterate over an array and test elements with a callback, but they return different things:</p>
+<pre>
+const users = [
+  { id: 1, name: "Alice", active: true },
+  { id: 2, name: "Bob",   active: false },
+  { id: 3, name: "Carol", active: true }
+];
+
+<span class="comment">// find() — returns first matching ELEMENT (or undefined)</span>
+const found = users.find(u => u.id === 2);
+console.log(found); <span class="comment">// { id: 2, name: "Bob", active: false }</span>
+
+<span class="comment">// findIndex() — returns INDEX of first match (or -1)</span>
+const idx = users.findIndex(u => u.name === "Carol"); <span class="comment">// 2</span>
+
+<span class="comment">// some() — returns true if AT LEAST ONE element passes</span>
+users.some(u => u.active); <span class="comment">// true</span>
+
+<span class="comment">// every() — returns true if ALL elements pass</span>
+users.every(u => u.active); <span class="comment">// false (Bob is inactive)</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">25</span> What is optional chaining (?.) and nullish coalescing (??)?</div>
+  <div class="answer">
+    <p>These two are lifesavers when dealing with potentially undefined/null data. <b>Optional chaining</b> (<code>?.</code>) lets you safely access nested properties without throwing a TypeError. <b>Nullish coalescing</b> (<code>??</code>) provides a default value only when the left side is null or undefined (unlike <code>||</code> which also triggers on falsy values like 0 and "").</p>
+<pre>
+const user = { profile: { name: "Alice" } };
+
+<span class="comment">// Without optional chaining — crashes if no address</span>
+user.address.city; <span class="comment">// ❌ TypeError: Cannot read properties of undefined</span>
+
+<span class="comment">// With optional chaining</span>
+user?.address?.city; <span class="comment">// ✅ undefined (no crash)</span>
+user?.greet?.();     <span class="comment">// ✅ undefined (safe method call)</span>
+
+<span class="comment">// Nullish coalescing vs OR</span>
+const score = 0;
+console.log(score || "No score");  <span class="comment">// "No score" ← WRONG! 0 is falsy</span>
+console.log(score ?? "No score"); <span class="comment">// 0 ← CORRECT! 0 is not null/undefined</span>
+
+<span class="comment">// Combined — very common pattern</span>
+const city = user?.address?.city ?? "City not provided";
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">26</span> What is the difference between Object.keys(), Object.values(), and Object.entries()?</div>
+  <div class="answer">
+    <p>All three are static methods that extract data from an object's own enumerable properties.</p>
+<pre>
+const person = { name: "Alice", age: 25, city: "Delhi" };
+
+Object.keys(person);    <span class="comment">// ["name", "age", "city"]</span>
+Object.values(person);  <span class="comment">// ["Alice", 25, "Delhi"]</span>
+Object.entries(person); <span class="comment">// [["name","Alice"], ["age",25], ["city","Delhi"]]</span>
+
+<span class="comment">// Practical use — convert object to different format</span>
+Object.entries(person).forEach(([key, value]) => {
+  console.log(`${key}: ${value}`);
+});
+
+<span class="comment">// Object.fromEntries() — reverse of entries</span>
+const doubled = Object.fromEntries(
+  Object.entries({ a: 1, b: 2 }).map(([k, v]) => [k, v * 2])
+); <span class="comment">// { a: 2, b: 4 }</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">27</span> What is a Map and how is it different from a plain object?</div>
+  <div class="answer">
+    <p>A <code>Map</code> is a key-value data structure like an object, but with key differences: <b>Map</b> allows any type as a key (not just strings/symbols), maintains insertion order, has a built-in <code>size</code> property, is iterable out of the box, and doesn't have prototype pollution issues.</p>
+<pre>
+const map = new Map();
+map.set("name", "Alice");
+map.set(42, "the number forty-two");
+map.set({ id: 1 }, "an object as key!");
+map.set(true, "boolean key");
+
+map.get("name");  <span class="comment">// "Alice"</span>
+map.has(42);      <span class="comment">// true</span>
+map.size;         <span class="comment">// 4</span>
+map.delete(42);
+
+<span class="comment">// Iteration</span>
+for (const [key, value] of map) {
+  console.log(key, value);
+}
+
+<span class="comment">// When to prefer Map over Object:</span>
+<span class="comment">// ✅ Need non-string keys</span>
+<span class="comment">// ✅ Need to frequently add/remove entries</span>
+<span class="comment">// ✅ Need to know the size quickly</span>
+<span class="comment">// ✅ Iterating in insertion order is important</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">28</span> What is a Set in JavaScript?</div>
+  <div class="answer">
+    <p>A <code>Set</code> is a collection of unique values — duplicates are automatically ignored. Very useful when you need to deduplicate an array or check for membership quickly.</p>
+<pre>
+const set = new Set([1, 2, 3, 2, 1]);
+console.log(set); <span class="comment">// Set { 1, 2, 3 } — duplicates removed</span>
+
+set.add(4);
+set.has(3);    <span class="comment">// true</span>
+set.delete(2);
+set.size;      <span class="comment">// 3</span>
+
+<span class="comment">// Most common use: deduplicate an array</span>
+const arr = [1, 2, 2, 3, 3, 4];
+const unique = [...new Set(arr)]; <span class="comment">// [1, 2, 3, 4]</span>
+
+<span class="comment">// Set operations</span>
+const a = new Set([1, 2, 3]);
+const b = new Set([2, 3, 4]);
+const union = new Set([...a, ...b]);        <span class="comment">// {1,2,3,4}</span>
+const intersection = new Set([...a].filter(x => b.has(x))); <span class="comment">// {2,3}</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">29</span> What are generators in JavaScript?</div>
+  <div class="answer">
+    <p>A generator is a special type of function that can pause its execution and resume later, yielding values one at a time. They're defined with <code>function*</code> and use the <code>yield</code> keyword.</p>
+<pre>
+function* numberGenerator() {
+  yield 1;
+  yield 2;
+  yield 3;
+}
+
+const gen = numberGenerator();
+gen.next(); <span class="comment">// { value: 1, done: false }</span>
+gen.next(); <span class="comment">// { value: 2, done: false }</span>
+gen.next(); <span class="comment">// { value: 3, done: false }</span>
+gen.next(); <span class="comment">// { value: undefined, done: true }</span>
+
+<span class="comment">// Infinite sequence generator</span>
+function* infiniteCounter(start = 0) {
+  while (true) {
+    yield start++;
+  }
+}
+const counter = infiniteCounter(5);
+counter.next().value; <span class="comment">// 5</span>
+counter.next().value; <span class="comment">// 6</span>
+</pre>
+    <p>Generators are great for lazy evaluation, infinite sequences, and implementing custom iterators. They're also used internally by async/await implementations.</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">30</span> What is Symbol in JavaScript?</div>
+  <div class="answer">
+    <p>Symbol is a primitive type introduced in ES6. Every Symbol is guaranteed to be unique — even if you create two Symbols with the same description, they are never equal. They're mainly used as unique object property keys to avoid naming conflicts.</p>
+<pre>
+const id1 = Symbol("id");
+const id2 = Symbol("id");
+console.log(id1 === id2); <span class="comment">// false — every Symbol is unique</span>
+
+const user = {
+  name: "Alice",
+  [id1]: 12345  <span class="comment">// Symbol as object key — won't clash</span>
+};
+
+user[id1]; <span class="comment">// 12345</span>
+user.name;  <span class="comment">// "Alice"</span>
+
+<span class="comment">// Symbol keys don't appear in normal iteration</span>
+Object.keys(user);    <span class="comment">// ["name"] — no Symbol</span>
+JSON.stringify(user); <span class="comment">// {"name":"Alice"} — Symbol ignored</span>
+
+<span class="comment">// Well-known Symbols — customize JS behavior</span>
+class MyArray {
+  [Symbol.iterator]() { <span class="comment">/* custom iteration logic */</span> }
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">31</span> What is memoization?</div>
+  <div class="answer">
+    <p>Memoization is an optimization technique where you cache the results of expensive function calls and return the cached result when the same inputs occur again. It's a form of caching applied to functions.</p>
+<pre>
+<span class="comment">// Without memoization — recalculates every time</span>
+function fibonacci(n) {
+  if (n <= 1) return n;
+  return fibonacci(n - 1) + fibonacci(n - 2);
+}
+fibonacci(40); <span class="comment">// very slow — exponential complexity</span>
+
+<span class="comment">// With memoization</span>
+function memoize(fn) {
+  const cache = new Map();
+  return function(...args) {
+    const key = JSON.stringify(args);
+    if (cache.has(key)) return cache.get(key); <span class="comment">// cache hit!</span>
+    const result = fn.apply(this, args);
+    cache.set(key, result);
+    return result;
+  };
+}
+
+const memoFib = memoize(function fib(n) {
+  if (n <= 1) return n;
+  return memoFib(n-1) + memoFib(n-2);
+});
+memoFib(40); <span class="comment">// blazing fast!</span>
+</pre>
+    <div class="tip"><strong>💡 React connection:</strong> React.memo, useMemo, and useCallback are all forms of memoization built into React.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">32</span> What is currying in JavaScript?</div>
+  <div class="answer">
+    <p>Currying is a functional programming technique where a function that takes multiple arguments is transformed into a sequence of functions, each taking a single argument.</p>
+<pre>
+<span class="comment">// Regular function</span>
+function add(a, b, c) { return a + b + c; }
+add(1, 2, 3); <span class="comment">// 6</span>
+
+<span class="comment">// Curried version</span>
+function curriedAdd(a) {
+  return function(b) {
+    return function(c) {
+      return a + b + c;
+    };
+  };
+}
+curriedAdd(1)(2)(3); <span class="comment">// 6</span>
+
+<span class="comment">// Arrow function currying — cleaner syntax</span>
+const add = a => b => c => a + b + c;
+
+<span class="comment">// Real use case — partially applied functions</span>
+const add5 = curriedAdd(5);
+const add5and3 = add5(3);
+add5and3(2);  <span class="comment">// 10</span>
+add5and3(10); <span class="comment">// 18</span>
+</pre>
+    <p>Currying is especially useful when you want to create reusable functions that have some arguments pre-filled. Think of it like "configuring" a function ahead of time.</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">33</span> What is the difference between forEach and map?</div>
+  <div class="answer">
+    <p>The key difference is the return value. <b>forEach</b> always returns <code>undefined</code> — it's used purely for side effects. <b>map</b> returns a new array with the transformed values. You can chain methods after map but not after forEach.</p>
+<pre>
+const nums = [1, 2, 3];
+
+<span class="comment">// forEach — side effects only</span>
+const result1 = nums.forEach(n => n * 2);
+console.log(result1); <span class="comment">// undefined</span>
+
+<span class="comment">// Can't chain:</span>
+nums.forEach(n => n * 2).filter(n => n > 2); <span class="comment">// ❌ TypeError</span>
+
+<span class="comment">// map — returns new array</span>
+const result2 = nums.map(n => n * 2);
+console.log(result2); <span class="comment">// [2, 4, 6]</span>
+
+<span class="comment">// Can chain:</span>
+nums.map(n => n * 2).filter(n => n > 2); <span class="comment">// ✅ [4, 6]</span>
+
+<span class="comment">// When to use which:</span>
+<span class="comment">// forEach → logging, DOM manipulation, updating external state</span>
+<span class="comment">// map → transforming data, creating new arrays</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">34</span> What are WeakMap and WeakSet?</div>
+  <div class="answer">
+    <p><code>WeakMap</code> and <code>WeakSet</code> hold weak references to their keys/values. This means if there are no other references to the object, it can be garbage collected. They're great for associating private data with objects without preventing garbage collection.</p>
+<pre>
+const weakMap = new WeakMap();
+let obj = { name: "Alice" };
+weakMap.set(obj, { visits: 5 });
+
+weakMap.get(obj); <span class="comment">// { visits: 5 }</span>
+
+obj = null; <span class="comment">// obj is now eligible for garbage collection</span>
+<span class="comment">// The WeakMap entry is also cleaned up automatically</span>
+
+<span class="comment">// Differences from Map:</span>
+<span class="comment">// ❌ Keys must be objects (no primitives)</span>
+<span class="comment">// ❌ Not iterable (no .keys(), .values(), .entries())</span>
+<span class="comment">// ❌ No .size property</span>
+<span class="comment">// ✅ Automatically garbage collected when key is collected</span>
+
+<span class="comment">// Use case: storing private/metadata for DOM nodes</span>
+const cache = new WeakMap();
+function processElement(el) {
+  if (cache.has(el)) return cache.get(el);
+  const result = expensiveComputation(el);
+  cache.set(el, result);
+  return result;
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">35</span> What is the difference between slice() and splice()?</div>
+  <div class="answer">
+    <p><b>slice()</b> returns a new array with a portion of the original — it doesn't modify the original. <b>splice()</b> modifies the original array by removing, replacing, or adding elements.</p>
+<pre>
+const arr = [1, 2, 3, 4, 5];
+
+<span class="comment">// slice(start, end) — non-destructive</span>
+arr.slice(1, 3);   <span class="comment">// [2, 3] — original unchanged</span>
+arr.slice(-2);     <span class="comment">// [4, 5] — last 2 elements</span>
+arr.slice();       <span class="comment">// [1,2,3,4,5] — shallow copy of whole array</span>
+console.log(arr);  <span class="comment">// [1, 2, 3, 4, 5] — untouched</span>
+
+<span class="comment">// splice(start, deleteCount, ...items) — destructive!</span>
+const removed = arr.splice(1, 2);       <span class="comment">// removes 2 elements at index 1</span>
+console.log(removed); <span class="comment">// [2, 3]</span>
+console.log(arr);     <span class="comment">// [1, 4, 5] — MODIFIED!</span>
+
+arr.splice(1, 0, 10, 11); <span class="comment">// insert without removing</span>
+console.log(arr);          <span class="comment">// [1, 10, 11, 4, 5]</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">36</span> How do you handle errors in JavaScript?</div>
+  <div class="answer">
+    <p>JavaScript uses try/catch/finally for synchronous error handling. For async code, you use .catch() on Promises or try/catch inside async functions. You can also create custom error classes.</p>
+<pre>
+<span class="comment">// Basic try/catch/finally</span>
+try {
+  const data = JSON.parse("invalid json");
+} catch (error) {
+  console.error(error.name);    <span class="comment">// "SyntaxError"</span>
+  console.error(error.message); <span class="comment">// "Unexpected token i..."</span>
+} finally {
+  console.log("This always runs");
+}
+
+<span class="comment">// Custom error class</span>
+class ValidationError extends Error {
+  constructor(message, field) {
+    super(message);
+    this.name = "ValidationError";
+    this.field = field;
+  }
+}
+
+<span class="comment">// Async error handling</span>
+async function fetchUser(id) {
+  try {
+    const res = await fetch(`/api/users/${id}`);
+    if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    if (err instanceof ValidationError) { /* handle validation */ }
+    else { /* handle other errors */ }
+  }
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">37</span> What is a Proxy in JavaScript?</div>
+  <div class="answer">
+    <p>A <code>Proxy</code> lets you intercept and customize operations on objects — like getting/setting properties, calling functions, checking properties. It's the foundation of Vue 3's reactivity system.</p>
+<pre>
+const handler = {
+  get(target, prop) {
+    console.log(`Getting ${prop}`);
+    return prop in target ? target[prop] : `Property '${prop}' not found`;
+  },
+  set(target, prop, value) {
+    if (typeof value !== "string") throw new TypeError("Only strings allowed!");
+    target[prop] = value;
+    return true; <span class="comment">// must return true on success</span>
+  }
+};
+
+const user = new Proxy({}, handler);
+user.name = "Alice";      <span class="comment">// ✅</span>
+user.age = 25;            <span class="comment">// ❌ TypeError: Only strings allowed!</span>
+console.log(user.name);   <span class="comment">// "Getting name" → "Alice"</span>
+console.log(user.missing); <span class="comment">// "Property 'missing' not found"</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">38</span> What is the difference between for...of and for...in?</div>
+  <div class="answer">
+    <p><b>for...in</b> iterates over the enumerable <i>property keys</i> (string keys) of an object, including inherited ones. <b>for...of</b> iterates over the <i>values</i> of any iterable (arrays, strings, Maps, Sets, generators).</p>
+<pre>
+const arr = [10, 20, 30];
+
+<span class="comment">// for...in — iterates keys (indices as strings for arrays)</span>
+for (const key in arr) {
+  console.log(key); <span class="comment">// "0", "1", "2" — string indices</span>
+}
+
+<span class="comment">// for...of — iterates values</span>
+for (const value of arr) {
+  console.log(value); <span class="comment">// 10, 20, 30</span>
+}
+
+<span class="comment">// for...in problem — also picks up inherited/prototype properties</span>
+const obj = { a: 1, b: 2 };
+for (const key in obj) {
+  if (obj.hasOwnProperty(key)) { <span class="comment">// guard needed</span>
+    console.log(key);
+  }
+}
+
+<span class="comment">// for...of on string</span>
+for (const char of "hello") {
+  console.log(char); <span class="comment">// h, e, l, l, o</span>
+}
+</pre>
+    <div class="tip"><strong>💡 Rule of thumb:</strong> Use <code>for...of</code> for arrays and iterables. Use <code>for...in</code> only for plain objects when you need keys.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">39</span> What is debouncing and throttling?</div>
+  <div class="answer">
+    <p>Both techniques limit how often a function gets called. <b>Debouncing</b> delays execution until after a specified time has passed since the last invocation. <b>Throttling</b> ensures a function is called at most once per specified time interval.</p>
+<pre>
+<span class="comment">// DEBOUNCE — wait for user to stop typing</span>
+function debounce(fn, delay) {
+  let timer;
+  return function(...args) {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn.apply(this, args), delay);
+  };
+}
+
+const handleSearch = debounce((query) => {
+  fetch(`/api/search?q=${query}`);
+}, 300);
+<span class="comment">// Only calls API 300ms after user stops typing</span>
+
+<span class="comment">// THROTTLE — limit scroll/resize calls</span>
+function throttle(fn, limit) {
+  let lastCall = 0;
+  return function(...args) {
+    const now = Date.now();
+    if (now - lastCall >= limit) {
+      lastCall = now;
+      return fn.apply(this, args);
+    }
+  };
+}
+
+const handleScroll = throttle(() => {
+  console.log("scroll position:", window.scrollY);
+}, 200);
+<span class="comment">// Fires at most once every 200ms no matter how fast user scrolls</span>
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: When would you use each?</strong> Debounce → search inputs, form validation, resize handlers. Throttle → scroll events, button click prevention, rate limiting API calls.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">40</span> What is the module system in JavaScript (CommonJS vs ES Modules)?</div>
+  <div class="answer">
+    <p><b>CommonJS</b> (CJS) is the older module system used in Node.js. It uses <code>require()</code> and <code>module.exports</code>, and loads synchronously. <b>ES Modules</b> (ESM) is the modern standard (ES6), used in both browsers and modern Node.js. It uses <code>import</code>/<code>export</code> and loads asynchronously, and supports static analysis for tree-shaking.</p>
+<pre>
+<span class="comment">// CommonJS (Node.js)</span>
+const express = require('express');
+module.exports = { greet: function() {} };
+exports.helper = function() {};
+
+<span class="comment">// ES Modules (Modern — preferred)</span>
+import React from 'react';
+import { useState, useEffect } from 'react';
+import * as utils from './utils.js';
+
+export const greet = (name) => `Hello, ${name}`;
+export default function App() {}
+
+<span class="comment">// Dynamic import (lazy loading)</span>
+const module = await import('./heavyModule.js');
+</pre>
+    <div class="tip"><strong>💡 Key difference:</strong> ES Modules are statically analyzed at compile time, which enables tree-shaking (removing unused code). CommonJS is dynamic, which makes this harder. In modern frontend development, always use ESM.</div>
+  </div>
+</div>
+
+<!-- ===================== SECTION 3 ===================== -->
+<div class="section-header">📌 Section 3: DOM, Events & Browser (Q41–Q55)</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">41</span> What is the DOM and how do you manipulate it?</div>
+  <div class="answer">
+    <p>The DOM (Document Object Model) is a tree-like representation of the HTML document. JavaScript can access and manipulate this tree to dynamically change the page content, structure, and styles.</p>
+<pre>
+<span class="comment">// Selecting elements</span>
+document.getElementById('myId');
+document.querySelector('.myClass');       <span class="comment">// first match</span>
+document.querySelectorAll('div.card');    <span class="comment">// all matches (NodeList)</span>
+
+<span class="comment">// Modifying content</span>
+const el = document.querySelector('h1');
+el.textContent = "New Heading";    <span class="comment">// safe — no HTML parsing</span>
+el.innerHTML = "&lt;em&gt;New&lt;/em&gt;";   <span class="comment">// parses HTML — XSS risk with user input!</span>
+
+<span class="comment">// Changing styles and classes</span>
+el.style.color = "red";
+el.classList.add("active");
+el.classList.remove("hidden");
+el.classList.toggle("selected");
+el.classList.contains("active"); <span class="comment">// true</span>
+
+<span class="comment">// Creating and inserting elements</span>
+const div = document.createElement('div');
+div.textContent = "Hello!";
+document.body.appendChild(div);
+
+<span class="comment">// Modern insertion methods</span>
+el.insertAdjacentHTML('beforeend', '&lt;p&gt;Added&lt;/p&gt;');
+parent.append(child1, child2);  <span class="comment">// can take strings too</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">42</span> What is event bubbling and event capturing?</div>
+  <div class="answer">
+    <p>When an event happens on a DOM element, it goes through three phases:</p>
+    <p><b>Capturing phase:</b> Event travels from window down to the target element. <b>Target phase:</b> Event reaches the target element. <b>Bubbling phase:</b> Event bubbles back up from the target to the window. By default, event listeners fire during the bubbling phase.</p>
+<pre>
+&lt;div id="parent"&gt;
+  &lt;button id="child"&gt;Click me&lt;/button&gt;
+&lt;/div&gt;
+
+parent.addEventListener('click', () => console.log('Parent'));
+child.addEventListener('click', () => console.log('Child'));
+
+<span class="comment">// Click "button" → logs: "Child" then "Parent" (bubbling)</span>
+
+<span class="comment">// Stop bubbling</span>
+child.addEventListener('click', (e) => {
+  e.stopPropagation(); <span class="comment">// prevents reaching parent</span>
+  console.log('Child only');
+});
+
+<span class="comment">// Capture phase — third arg true</span>
+parent.addEventListener('click', () => console.log('Parent first!'), true);
+<span class="comment">// Now: "Parent first!" then "Child"</span>
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: What is event delegation?</strong> Instead of attaching listeners to many child elements, you attach one listener to the parent and use bubbling to handle events from children. This is more memory efficient.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">43</span> What is event delegation?</div>
+  <div class="answer">
+    <p>Event delegation is a pattern where you attach a single event listener to a parent element instead of many listeners on individual children. Because events bubble, the parent listener catches events from all children.</p>
+<pre>
+<span class="comment">// BAD — attaching listener to every item (100 listeners for 100 items)</span>
+document.querySelectorAll('.item').forEach(item => {
+  item.addEventListener('click', handleClick);
+});
+
+<span class="comment">// GOOD — event delegation (1 listener total)</span>
+document.querySelector('.list').addEventListener('click', function(e) {
+  const item = e.target.closest('.item');
+  if (item) {
+    handleClick(item);
+  }
+});
+
+<span class="comment">// Works even for dynamically added elements!</span>
+function addItem(text) {
+  const li = document.createElement('li');
+  li.className = 'item';
+  li.textContent = text;
+  document.querySelector('.list').appendChild(li); <span class="comment">// automatically works</span>
+}
+</pre>
+    <p>This is especially powerful for dynamic lists where items are added/removed — no need to re-attach listeners.</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">44</span> What is localStorage, sessionStorage, and cookies? How are they different?</div>
+  <div class="answer">
+    <p>All three are ways to store data in the browser, but they differ in persistence, size, and accessibility.</p>
+<pre>
+<span class="comment">// localStorage — persists until explicitly cleared</span>
+localStorage.setItem('user', JSON.stringify({ name: 'Alice' }));
+const user = JSON.parse(localStorage.getItem('user'));
+localStorage.removeItem('user');
+localStorage.clear();
+<span class="comment">// Size: ~5MB, not sent to server, same origin only</span>
+
+<span class="comment">// sessionStorage — cleared when tab/browser closes</span>
+sessionStorage.setItem('token', 'abc123');
+<span class="comment">// Size: ~5MB, not sent to server, per tab</span>
+
+<span class="comment">// Cookies — sent with every HTTP request</span>
+document.cookie = "session=abc; expires=Fri, 31 Dec 2025 23:59:59 GMT; path=/";
+<span class="comment">// Size: ~4KB, sent to server, can be HttpOnly/Secure</span>
+</pre>
+    <p><b>Key differences:</b> localStorage and sessionStorage are purely client-side (not sent to server). Cookies are sent with every HTTP request, making them suitable for auth tokens. localStorage persists across sessions; sessionStorage doesn't. Cookies can be made HttpOnly (not accessible to JS) for security.</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">45</span> What is CORS and how does it work?</div>
+  <div class="answer">
+    <p>CORS (Cross-Origin Resource Sharing) is a security mechanism that restricts web pages from making requests to a different domain than the one that served the page. It's enforced by the browser, not the server. The server has to explicitly allow cross-origin requests via response headers.</p>
+<pre>
+<span class="comment">// Browser automatically adds Origin header to cross-origin requests</span>
+fetch('https://api.other-site.com/data');
+<span class="comment">// Browser sends: Origin: https://your-site.com</span>
+<span class="comment">// Server must respond with:</span>
+<span class="comment">// Access-Control-Allow-Origin: https://your-site.com (or *)</span>
+
+<span class="comment">// Preflight request (OPTIONS) for:</span>
+<span class="comment">// - Non-simple HTTP methods (PUT, DELETE, PATCH)</span>
+<span class="comment">// - Custom headers</span>
+<span class="comment">// - Content-Type other than text/plain</span>
+
+<span class="comment">// The error you see in console:</span>
+<span class="comment">// "Access to fetch at 'https://...' from origin 'https://...'</span>
+<span class="comment">//  has been blocked by CORS policy"</span>
+</pre>
+    <div class="tip"><strong>💡 Fix:</strong> CORS is controlled by the server, not the client. The backend needs to add the correct headers. During development, you can use a proxy (like Vite's proxy config) to avoid CORS issues.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">46</span> What is the Fetch API and how does it differ from XMLHttpRequest?</div>
+  <div class="answer">
+    <p>The Fetch API is the modern way to make HTTP requests in JavaScript. It returns Promises, is cleaner to use, and supports the Request/Response model. XMLHttpRequest (XHR) is the older way — it uses callbacks and is more verbose.</p>
+<pre>
+<span class="comment">// Fetch API — clean and modern</span>
+async function getUser(id) {
+  const response = await fetch(`/api/users/${id}`, {
+    method: 'GET',
+    headers: { 'Content-Type': 'application/json' }
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error: ${response.status}`);
+  }
+  <span class="comment">// Note: fetch doesn't reject on HTTP errors (404, 500)!</span>
+  <span class="comment">// You must check response.ok manually</span>
+
+  return response.json();
+}
+
+<span class="comment">// POST request</span>
+await fetch('/api/users', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ name: 'Alice' })
+});
+</pre>
+    <div class="tip"><strong>💡 Important gotcha:</strong> <code>fetch()</code> only rejects on network failure — NOT on HTTP error status codes like 404 or 500. Always check <code>response.ok</code>!</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">47</span> What is the difference between innerHTML, textContent, and innerText?</div>
+  <div class="answer">
+    <p><b>innerHTML</b> gets/sets HTML content including tags. <b>textContent</b> gets/sets raw text content (ignores HTML). <b>innerText</b> is similar to textContent but is "human-readable" — it respects CSS styling like <code>display:none</code>.</p>
+<pre>
+&lt;div id="box"&gt;&lt;b&gt;Hello&lt;/b&gt; &lt;span style="display:none"&gt;hidden&lt;/span&gt;&lt;/div&gt;
+
+const box = document.getElementById('box');
+
+box.innerHTML;     <span class="comment">// "&lt;b&gt;Hello&lt;/b&gt; &lt;span style=...&gt;hidden&lt;/span&gt;"</span>
+box.textContent;   <span class="comment">// "Hello hidden" — all text, ignores CSS</span>
+box.innerText;     <span class="comment">// "Hello" — respects CSS, hidden text excluded</span>
+
+<span class="comment">// Setting:</span>
+box.innerHTML = "&lt;strong&gt;Bold&lt;/strong&gt;"; <span class="comment">// parses HTML — XSS risk!</span>
+box.textContent = "&lt;strong&gt;Bold&lt;/strong&gt;"; <span class="comment">// renders as literal text — safe</span>
+
+<span class="comment">// NEVER do this with user-provided content:</span>
+box.innerHTML = userInput; <span class="comment">// ❌ XSS vulnerability!</span>
+box.textContent = userInput; <span class="comment">// ✅ Safe</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">48</span> What is the difference between preventDefault() and stopPropagation()?</div>
+  <div class="answer">
+    <p><b>preventDefault()</b> prevents the browser's default behavior for an event (like following a link or submitting a form). <b>stopPropagation()</b> prevents the event from bubbling up to parent elements. They do completely different things and can be used together.</p>
+<pre>
+<span class="comment">// preventDefault — prevent default browser action</span>
+const link = document.querySelector('a');
+link.addEventListener('click', (e) => {
+  e.preventDefault(); <span class="comment">// page won't navigate to href</span>
+  console.log('Link clicked, but not followed');
+});
+
+const form = document.querySelector('form');
+form.addEventListener('submit', (e) => {
+  e.preventDefault(); <span class="comment">// form won't reload the page</span>
+  handleFormData(new FormData(e.target));
+});
+
+<span class="comment">// stopPropagation — prevent bubbling to parent</span>
+const button = document.querySelector('#inner-btn');
+button.addEventListener('click', (e) => {
+  e.stopPropagation(); <span class="comment">// parent's click handler won't fire</span>
+  doSomething();
+});
+
+<span class="comment">// stopImmediatePropagation — also prevents other listeners</span>
+<span class="comment">// on the SAME element from firing</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">49</span> What is the Virtual DOM?</div>
+  <div class="answer">
+    <p>The Virtual DOM is a JavaScript representation of the actual DOM. Instead of directly manipulating the real DOM (which is slow), libraries like React maintain a lightweight virtual copy. When state changes, React creates a new virtual DOM, compares it to the previous one (called "diffing"), and only updates the actual DOM where things have actually changed (called "reconciliation"). This minimizes expensive DOM operations.</p>
+<pre>
+<span class="comment">// React's Virtual DOM concept simplified:</span>
+<span class="comment">// 1. State changes in your component</span>
+<span class="comment">// 2. React creates a new Virtual DOM tree</span>
+<span class="comment">// 3. React diffs new tree vs old tree (diffing)</span>
+<span class="comment">// 4. React calculates minimal DOM updates needed</span>
+<span class="comment">// 5. React applies only those changes to real DOM (patching)</span>
+
+<span class="comment">// Virtual DOM element is just a plain object:</span>
+const vNode = {
+  type: 'div',
+  props: { className: 'card', id: 'main' },
+  children: [
+    { type: 'h1', props: {}, children: ['Hello'] }
+  ]
+};
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: Is Virtual DOM always faster than direct DOM manipulation?</strong> Not necessarily. For simple, targeted DOM updates, direct manipulation can be faster. The Virtual DOM shines when managing complex UIs with many state changes — it batches and optimizes updates automatically.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">50</span> What is requestAnimationFrame?</div>
+  <div class="answer">
+    <p><code>requestAnimationFrame(callback)</code> tells the browser you want to perform an animation, and it schedules the callback to run before the next repaint (typically 60fps = every ~16ms). It's more efficient than <code>setInterval</code> for animations because it pauses when the tab is hidden and synchronizes with the display refresh rate.</p>
+<pre>
+<span class="comment">// BAD — setInterval for animation</span>
+setInterval(() => {
+  element.style.left = parseInt(element.style.left) + 1 + 'px';
+}, 16); <span class="comment">// not synchronized with screen refresh</span>
+
+<span class="comment">// GOOD — requestAnimationFrame</span>
+let position = 0;
+function animate() {
+  position += 2;
+  element.style.left = position + 'px';
+
+  if (position < 500) {
+    requestAnimationFrame(animate); <span class="comment">// schedule next frame</span>
+  }
+}
+requestAnimationFrame(animate); <span class="comment">// start animation</span>
+
+<span class="comment">// Cancel it if needed</span>
+const rafId = requestAnimationFrame(animate);
+cancelAnimationFrame(rafId);
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">51</span> What is a Service Worker?</div>
+  <div class="answer">
+    <p>A Service Worker is a JavaScript file that runs in the background, separate from the web page. It can intercept network requests, cache resources, enable offline functionality, and handle push notifications. It's the foundation of Progressive Web Apps (PWAs).</p>
+<pre>
+<span class="comment">// Register service worker</span>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('/sw.js')
+    .then(reg => console.log('SW registered'))
+    .catch(err => console.error('SW failed:', err));
+}
+
+<span class="comment">// sw.js — intercept and cache requests</span>
+self.addEventListener('fetch', (event) => {
+  event.respondWith(
+    caches.match(event.request).then(cached => {
+      return cached || fetch(event.request).then(response => {
+        const clone = response.clone();
+        caches.open('v1').then(cache => cache.put(event.request, clone));
+        return response;
+      });
+    })
+  );
+});
+</pre>
+    <div class="tip"><strong>💡 Key point:</strong> Service workers only work on HTTPS (or localhost). They run on a separate thread so they can't directly access the DOM.</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">52</span> What is the difference between == comparison for objects?</div>
+  <div class="answer">
+    <p>When you compare objects with <code>==</code> or <code>===</code>, JavaScript compares references, not content. Two distinct objects with identical content are NOT equal unless they're the same reference.</p>
+<pre>
+const a = { name: "Alice" };
+const b = { name: "Alice" };
+const c = a;
+
+console.log(a == b);  <span class="comment">// false — different references</span>
+console.log(a === b); <span class="comment">// false — different references</span>
+console.log(a === c); <span class="comment">// true — same reference!</span>
+
+<span class="comment">// To compare object contents:</span>
+JSON.stringify(a) === JSON.stringify(b); <span class="comment">// true — but fragile (order matters)</span>
+
+<span class="comment">// Better: deep equality libraries</span>
+_.isEqual(a, b); <span class="comment">// true (Lodash)</span>
+
+<span class="comment">// Or write your own deep equal:</span>
+function deepEqual(a, b) {
+  if (typeof a !== typeof b) return false;
+  if (typeof a !== 'object') return a === b;
+  const keysA = Object.keys(a), keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  return keysA.every(k => deepEqual(a[k], b[k]));
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">53</span> What is the MutationObserver API?</div>
+  <div class="answer">
+    <p><code>MutationObserver</code> watches for changes to the DOM tree. It's the modern alternative to the deprecated <code>mutation events</code>. Useful for reacting to DOM changes you don't control (like from third-party libraries).</p>
+<pre>
+const observer = new MutationObserver((mutations) => {
+  mutations.forEach((mutation) => {
+    if (mutation.type === 'childList') {
+      console.log('Children changed:', mutation.addedNodes);
+    }
+    if (mutation.type === 'attributes') {
+      console.log(`Attribute "${mutation.attributeName}" changed`);
+    }
+  });
+});
+
+observer.observe(document.querySelector('#app'), {
+  childList: true,     <span class="comment">// watch for child additions/removals</span>
+  attributes: true,    <span class="comment">// watch attribute changes</span>
+  subtree: true,       <span class="comment">// include all descendants</span>
+  characterData: true  <span class="comment">// watch text content changes</span>
+});
+
+observer.disconnect(); <span class="comment">// stop observing</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">54</span> What is IntersectionObserver?</div>
+  <div class="answer">
+    <p><code>IntersectionObserver</code> asynchronously observes changes in the intersection of a target element with the viewport or a parent element. It's used for lazy loading images, infinite scroll, scroll-triggered animations, and "sticky" elements.</p>
+<pre>
+<span class="comment">// Lazy loading images</span>
+const imageObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const img = entry.target;
+      img.src = img.dataset.src; <span class="comment">// load the actual image</span>
+      imageObserver.unobserve(img); <span class="comment">// stop watching after load</span>
+    }
+  });
+}, {
+  threshold: 0.1 <span class="comment">// trigger when 10% visible</span>
+});
+
+document.querySelectorAll('img[data-src]').forEach(img => {
+  imageObserver.observe(img);
+});
+
+<span class="comment">// Infinite scroll</span>
+const bottomObserver = new IntersectionObserver(([entry]) => {
+  if (entry.isIntersecting) loadMoreContent();
+});
+bottomObserver.observe(document.querySelector('#sentinel'));
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">55</span> What is the difference between window.onload and DOMContentLoaded?</div>
+  <div class="answer">
+    <p><b>DOMContentLoaded</b> fires when the HTML is fully parsed and the DOM is ready — but before images, stylesheets, and subframes have finished loading. <b>window.onload (load event)</b> fires when the entire page including all assets (images, CSS, fonts) has loaded.</p>
+<pre>
+<span class="comment">// DOMContentLoaded — DOM is ready, assets still loading</span>
+document.addEventListener('DOMContentLoaded', () => {
+  console.log('DOM ready — manipulate it here');
+  document.querySelector('h1').textContent = 'Updated!';
+});
+
+<span class="comment">// load — everything including images loaded</span>
+window.addEventListener('load', () => {
+  console.log('Everything loaded including images');
+  const img = document.querySelector('img');
+  console.log(img.naturalWidth); <span class="comment">// image dimensions available</span>
+});
+
+<span class="comment">// Order: DOMContentLoaded fires BEFORE load</span>
+<span class="comment">// Use DOMContentLoaded unless you specifically need assets to be ready</span>
+</pre>
+  </div>
+</div>
+
+<!-- ===================== SECTION 4 ===================== -->
+<div class="section-header">📌 Section 4: OOP, Prototypes & Classes (Q56–Q70)</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">56</span> What is prototypal inheritance in JavaScript?</div>
+  <div class="answer">
+    <p>JavaScript uses prototypal inheritance — every object has a hidden internal link (<code>[[Prototype]]</code>, accessible via <code>__proto__</code>) to another object called its prototype. When you access a property on an object and it's not found, JS walks up the prototype chain looking for it.</p>
+<pre>
+const animal = {
+  breathe() { return "breathing"; }
+};
+
+const dog = Object.create(animal); <span class="comment">// dog's prototype is animal</span>
+dog.bark = function() { return "woof!"; };
+
+dog.bark();    <span class="comment">// "woof!" — own method</span>
+dog.breathe(); <span class="comment">// "breathing" — inherited from prototype</span>
+
+console.log(dog.hasOwnProperty('bark'));    <span class="comment">// true</span>
+console.log(dog.hasOwnProperty('breathe')); <span class="comment">// false — inherited</span>
+
+<span class="comment">// Prototype chain:</span>
+<span class="comment">// dog → animal → Object.prototype → null</span>
+
+console.log(Object.getPrototypeOf(dog) === animal); <span class="comment">// true</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">57</span> What is the difference between classical and prototypal inheritance?</div>
+  <div class="answer">
+    <p>In <b>classical inheritance</b> (Java, C++), classes are blueprints — you create instances from them, and they inherit via class hierarchies. In <b>prototypal inheritance</b> (JavaScript), objects inherit directly from other objects — there are no real "classes" (ES6 class syntax is just syntactic sugar over prototypes).</p>
+<pre>
+<span class="comment">// Prototypal — object inheriting from object</span>
+const vehicleProto = {
+  describe() { return `I'm a ${this.type}`; }
+};
+
+const car = Object.create(vehicleProto);
+car.type = "car";
+car.describe(); <span class="comment">// "I'm a car"</span>
+
+<span class="comment">// ES6 class syntax (syntactic sugar over prototypes)</span>
+class Vehicle {
+  constructor(type) { this.type = type; }
+  describe() { return `I'm a ${this.type}`; }
+}
+
+class Car extends Vehicle {
+  constructor() { super("car"); }
+  honk() { return "beep!"; }
+}
+
+const myCar = new Car();
+myCar.describe(); <span class="comment">// "I'm a car" — inherited</span>
+myCar.honk();     <span class="comment">// "beep!"</span>
+
+<span class="comment">// Under the hood, Car.prototype.__proto__ === Vehicle.prototype</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">58</span> What is the 'new' keyword doing under the hood?</div>
+  <div class="answer">
+    <p>When you use the <code>new</code> keyword, JavaScript does four things automatically:</p>
+<pre>
+function Person(name, age) {
+  this.name = name;
+  this.age = age;
+}
+Person.prototype.greet = function() {
+  return `Hi, I'm ${this.name}`;
+};
+
+const alice = new Person("Alice", 25);
+
+<span class="comment">// What 'new' does under the hood:</span>
+function myNew(Constructor, ...args) {
+  <span class="comment">// 1. Create a new empty object</span>
+  const obj = {};
+
+  <span class="comment">// 2. Set its prototype to Constructor.prototype</span>
+  Object.setPrototypeOf(obj, Constructor.prototype);
+
+  <span class="comment">// 3. Call Constructor with 'this' = the new object</span>
+  const result = Constructor.apply(obj, args);
+
+  <span class="comment">// 4. Return the new object (or result if it's an object)</span>
+  return result instanceof Object ? result : obj;
+}
+
+const bob = myNew(Person, "Bob", 30);
+bob.greet(); <span class="comment">// "Hi, I'm Bob"</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">59</span> What is call(), apply(), and bind()?</div>
+  <div class="answer">
+    <p>All three are methods on Function.prototype that let you explicitly set what <code>this</code> refers to inside the function. The difference is how they handle arguments and when the function executes.</p>
+<pre>
+function introduce(greeting, punctuation) {
+  return `${greeting}, I'm ${this.name}${punctuation}`;
+}
+
+const user = { name: "Alice" };
+
+<span class="comment">// call() — invoke immediately, args listed separately</span>
+introduce.call(user, "Hello", "!");    <span class="comment">// "Hello, I'm Alice!"</span>
+
+<span class="comment">// apply() — invoke immediately, args in array</span>
+introduce.apply(user, ["Hi", "."]);   <span class="comment">// "Hi, I'm Alice."</span>
+
+<span class="comment">// bind() — returns a new bound function (doesn't call immediately)</span>
+const boundIntroduce = introduce.bind(user, "Hey");
+boundIntroduce("?"); <span class="comment">// "Hey, I'm Alice?"</span>
+
+<span class="comment">// Common use: preserving 'this' in callbacks</span>
+class Timer {
+  constructor() { this.ticks = 0; }
+  start() {
+    setInterval(function() {
+      this.ticks++; <span class="comment">// ❌ 'this' is window, not Timer</span>
+    }, 1000);
+
+    setInterval(this.tick.bind(this), 1000); <span class="comment">// ✅</span>
+    setInterval(() => this.ticks++, 1000);   <span class="comment">// ✅ arrow function</span>
+  }
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">60</span> What are getters and setters in JavaScript?</div>
+  <div class="answer">
+    <p>Getters and setters are special methods that allow you to define how a property is accessed and set. They look like properties but are actually functions running behind the scenes.</p>
+<pre>
+class Temperature {
+  #celsius; <span class="comment">// private field</span>
+
+  constructor(celsius) {
+    this.#celsius = celsius;
+  }
+
+  <span class="comment">// Getter — accessed like a property: temp.fahrenheit</span>
+  get fahrenheit() {
+    return this.#celsius * 9/5 + 32;
+  }
+
+  <span class="comment">// Setter — set like a property: temp.fahrenheit = 98.6</span>
+  set fahrenheit(value) {
+    this.#celsius = (value - 32) * 5/9;
+  }
+
+  get celsius() { return this.#celsius; }
+  set celsius(value) {
+    if (value < -273.15) throw new Error("Below absolute zero!");
+    this.#celsius = value;
+  }
+}
+
+const temp = new Temperature(100);
+temp.fahrenheit; <span class="comment">// 212 — getter called</span>
+temp.fahrenheit = 98.6; <span class="comment">// setter called — updates celsius</span>
+temp.celsius;   <span class="comment">// 37</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">61</span> What are private class fields?</div>
+  <div class="answer">
+    <p>Private class fields (prefixed with <code>#</code>) are truly private — they can only be accessed from within the class body. They're not accessible from outside or from subclasses, unlike convention-based private fields like <code>_name</code>.</p>
+<pre>
+class BankAccount {
+  #balance = 0; <span class="comment">// truly private field</span>
+  #owner;
+
+  constructor(owner, initialBalance) {
+    this.#owner = owner;
+    this.#balance = initialBalance;
+  }
+
+  deposit(amount) {
+    if (amount > 0) this.#balance += amount;
+  }
+
+  get balance() { return this.#balance; }
+
+  <span class="comment">// Private method</span>
+  #validateAmount(amount) {
+    return amount > 0 && amount <= this.#balance;
+  }
+
+  withdraw(amount) {
+    if (this.#validateAmount(amount)) {
+      this.#balance -= amount;
+      return true;
+    }
+    return false;
+  }
+}
+
+const account = new BankAccount("Alice", 1000);
+account.balance;   <span class="comment">// 1000 — via getter</span>
+account.#balance;  <span class="comment">// ❌ SyntaxError — truly private!</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">62</span> What is the difference between static and instance methods?</div>
+  <div class="answer">
+    <p><b>Instance methods</b> are called on instances of a class and can access <code>this</code>. <b>Static methods</b> are called on the class itself (not instances) and don't have access to instance data.</p>
+<pre>
+class MathHelper {
+  <span class="comment">// Static method — called on the CLASS</span>
+  static add(a, b) { return a + b; }
+  static multiply(a, b) { return a * b; }
+
+  static PI = 3.14159; <span class="comment">// static property</span>
+}
+
+MathHelper.add(2, 3);        <span class="comment">// ✅ 5</span>
+new MathHelper().add(2, 3);  <span class="comment">// ❌ TypeError — not on instances</span>
+
+class User {
+  constructor(name) { this.name = name; }
+
+  <span class="comment">// Instance method — called on instances</span>
+  greet() { return `Hello, I'm ${this.name}`; }
+
+  <span class="comment">// Static factory method</span>
+  static createAdmin(name) {
+    const user = new User(name);
+    user.role = 'admin';
+    return user;
+  }
+}
+
+const alice = new User("Alice");
+alice.greet();           <span class="comment">// ✅ "Hello, I'm Alice"</span>
+const admin = User.createAdmin("Bob"); <span class="comment">// ✅</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">63</span> What is the instanceof operator?</div>
+  <div class="answer">
+    <p><code>instanceof</code> checks if an object is an instance of a particular class (or constructor function) by looking at the prototype chain. It returns <code>true</code> if the constructor's prototype appears anywhere in the object's prototype chain.</p>
+<pre>
+class Animal {}
+class Dog extends Animal {}
+
+const dog = new Dog();
+
+dog instanceof Dog;    <span class="comment">// true</span>
+dog instanceof Animal; <span class="comment">// true — because of inheritance</span>
+dog instanceof Object; <span class="comment">// true — everything is an Object</span>
+dog instanceof Array;  <span class="comment">// false</span>
+
+<span class="comment">// With arrays and objects:</span>
+[] instanceof Array;   <span class="comment">// true</span>
+[] instanceof Object;  <span class="comment">// true</span>
+{} instanceof Object;  <span class="comment">// true</span>
+
+<span class="comment">// instanceof can be fooled across iframes (different realms)</span>
+<span class="comment">// Use Array.isArray() for arrays — more reliable</span>
+Array.isArray([]); <span class="comment">// true — works across realms</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">64</span> What is the difference between Object.create() and class/constructor function?</div>
+  <div class="answer">
+    <p><code>Object.create(proto)</code> creates a new object with <code>proto</code> as its prototype — no constructor function is called, no <code>new</code> keyword needed. It's a direct way to set up prototypal inheritance without classes.</p>
+<pre>
+<span class="comment">// Object.create() — direct prototypal inheritance</span>
+const animalProto = {
+  breathe() { return "breathing"; },
+  describe() { return `I am a ${this.type}`; }
+};
+
+const cat = Object.create(animalProto);
+cat.type = "cat";
+cat.describe(); <span class="comment">// "I am a cat" — inherited method</span>
+
+<span class="comment">// vs class / constructor</span>
+function Animal(type) { this.type = type; }
+Animal.prototype.describe = function() { return `I am a ${this.type}`; };
+
+const lion = new Animal("lion");
+lion.describe(); <span class="comment">// "I am a lion"</span>
+
+<span class="comment">// Object.create(null) — no prototype at all</span>
+const pureDict = Object.create(null); <span class="comment">// no toString, hasOwnProperty, etc.</span>
+pureDict.key = "value";
+<span class="comment">// Safer dictionary that can't be confused with inherited properties</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">65</span> What are mixins in JavaScript?</div>
+  <div class="answer">
+    <p>A mixin is a way to add methods from multiple sources to a class without using inheritance. Since JavaScript doesn't support multiple inheritance, mixins let you compose functionality from different objects.</p>
+<pre>
+<span class="comment">// Mixin objects</span>
+const Serializable = {
+  serialize() { return JSON.stringify(this); },
+  deserialize(json) { return JSON.parse(json); }
+};
+
+const Validatable = {
+  validate() {
+    return Object.keys(this).every(key => this[key] !== null);
+  }
+};
+
+<span class="comment">// Apply mixins to a class</span>
+class User {
+  constructor(name, email) {
+    this.name = name;
+    this.email = email;
+  }
+}
+
+Object.assign(User.prototype, Serializable, Validatable);
+
+const user = new User("Alice", "alice@example.com");
+user.serialize();  <span class="comment">// '{"name":"Alice","email":"alice@example.com"}'</span>
+user.validate();   <span class="comment">// true</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">66</span> What is the difference between composition and inheritance?</div>
+  <div class="answer">
+    <p><b>Inheritance</b> (is-a relationship) creates a hierarchy: a Dog IS-A Animal. <b>Composition</b> (has-a relationship) builds objects by combining smaller pieces: a User HAS-A address, HAS-A subscription. The principle "favor composition over inheritance" exists because deep inheritance trees become rigid and hard to change.</p>
+<pre>
+<span class="comment">// Inheritance — tight coupling, hard to change</span>
+class Animal { breathe() {} }
+class Dog extends Animal { bark() {} }
+class LoudDog extends Dog { loudBark() {} }
+<span class="comment">// What if you need a loud cat? Inheritance doesn't help cleanly.</span>
+
+<span class="comment">// Composition — flexible, mix and match</span>
+const canBreathe = () => ({ breathe: () => "breathing" });
+const canBark = () => ({ bark: () => "woof" });
+const canMeow = () => ({ meow: () => "meow" });
+const canLoudlyBark = () => ({ loudBark: () => "WOOF!" });
+
+<span class="comment">// Create any combination you need</span>
+const dog = { ...canBreathe(), ...canBark(), ...canLoudlyBark() };
+const cat = { ...canBreathe(), ...canMeow() };
+const weirdAnimal = { ...canBreathe(), ...canBark(), ...canMeow() };
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">67</span> What is Object.assign()?</div>
+  <div class="answer">
+    <p><code>Object.assign(target, ...sources)</code> copies all enumerable own properties from source objects into the target object. It modifies and returns the target. It does a <b>shallow</b> copy.</p>
+<pre>
+<span class="comment">// Merging objects</span>
+const defaults = { theme: "light", lang: "en", fontSize: 14 };
+const userPrefs = { theme: "dark", fontSize: 18 };
+
+const settings = Object.assign({}, defaults, userPrefs);
+<span class="comment">// { theme: "dark", lang: "en", fontSize: 18 }</span>
+<span class="comment">// Note: {} as target to avoid mutating defaults</span>
+
+<span class="comment">// Clone an object (shallow)</span>
+const clone = Object.assign({}, original);
+
+<span class="comment">// Equivalent modern way with spread:</span>
+const settings2 = { ...defaults, ...userPrefs };
+
+<span class="comment">// Gotcha — it MUTATES the target!</span>
+Object.assign(defaults, userPrefs); <span class="comment">// ❌ mutates defaults</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">68</span> What is the Iterator protocol?</div>
+  <div class="answer">
+    <p>An iterator is an object that follows the iterator protocol — it has a <code>next()</code> method that returns <code>{ value, done }</code>. An iterable is an object that has a <code>[Symbol.iterator]()</code> method that returns an iterator. Arrays, strings, Maps, and Sets are all built-in iterables.</p>
+<pre>
+<span class="comment">// Custom iterable</span>
+const range = {
+  from: 1,
+  to: 5,
+  [Symbol.iterator]() {
+    let current = this.from;
+    const last = this.to;
+    return {
+      next() {
+        if (current <= last) {
+          return { value: current++, done: false };
+        }
+        return { value: undefined, done: true };
+      }
+    };
+  }
+};
+
+<span class="comment">// Now 'range' works with for...of, spread, destructuring</span>
+for (const num of range) {
+  console.log(num); <span class="comment">// 1, 2, 3, 4, 5</span>
+}
+[...range];         <span class="comment">// [1, 2, 3, 4, 5]</span>
+const [a, b] = range; <span class="comment">// a=1, b=2</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">69</span> What is functional programming in JavaScript?</div>
+  <div class="answer">
+    <p>Functional programming (FP) is a programming paradigm that treats computation as the evaluation of mathematical functions. Key principles include: pure functions, immutability, avoiding side effects, and composing functions. JavaScript supports both FP and OOP.</p>
+<pre>
+<span class="comment">// Pure function — same inputs always give same output, no side effects</span>
+const add = (a, b) => a + b; <span class="comment">// ✅ pure</span>
+
+let total = 0;
+const addToTotal = (n) => { total += n; }; <span class="comment">// ❌ impure — side effect</span>
+
+<span class="comment">// Immutability — don't mutate, create new</span>
+const arr = [1, 2, 3];
+const newArr = [...arr, 4]; <span class="comment">// ✅ new array</span>
+arr.push(4);                <span class="comment">// ❌ mutates original</span>
+
+<span class="comment">// Function composition</span>
+const compose = (...fns) => x => fns.reduceRight((v, f) => f(v), x);
+const double = x => x * 2;
+const addOne = x => x + 1;
+const doubleAndAddOne = compose(addOne, double);
+doubleAndAddOne(5); <span class="comment">// 11</span>
+
+<span class="comment">// Higher-order functions — functions that take/return functions</span>
+const multiply = factor => number => number * factor;
+const triple = multiply(3);
+[1, 2, 3].map(triple); <span class="comment">// [3, 6, 9]</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">70</span> What is the difference between deep and shallow equality?</div>
+  <div class="answer">
+    <p><b>Shallow equality</b> checks if two objects are the same reference (or if their top-level properties are equal). <b>Deep equality</b> recursively checks that all nested properties and values are identical. JavaScript's <code>===</code> does reference equality for objects, not value equality.</p>
+<pre>
+const obj1 = { a: 1, b: { c: 2 } };
+const obj2 = { a: 1, b: { c: 2 } };
+const obj3 = obj1;
+
+<span class="comment">// Reference equality</span>
+obj1 === obj2; <span class="comment">// false (different references)</span>
+obj1 === obj3; <span class="comment">// true (same reference)</span>
+
+<span class="comment">// Shallow equality check</span>
+function shallowEqual(a, b) {
+  const keysA = Object.keys(a);
+  const keysB = Object.keys(b);
+  if (keysA.length !== keysB.length) return false;
+  return keysA.every(key => a[key] === b[key]);
+}
+shallowEqual(obj1, obj2); <span class="comment">// false — b.c is different reference</span>
+
+<span class="comment">// Deep equality</span>
+JSON.stringify(obj1) === JSON.stringify(obj2); <span class="comment">// true (but fragile)</span>
+_.isEqual(obj1, obj2); <span class="comment">// true — Lodash deep equal</span>
+</pre>
+    <div class="tip"><strong>💡 React note:</strong> React.memo and shouldComponentUpdate do shallow equality by default. That's why you need to be careful not to mutate objects/arrays in state — create new references instead.</div>
+  </div>
+</div>
+
+<!-- ===================== SECTION 5 ===================== -->
+<div class="section-header">📌 Section 5: Performance, Patterns & Advanced (Q71–Q100)</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">71</span> What is lazy loading and how do you implement it?</div>
+  <div class="answer">
+    <p>Lazy loading is a technique to defer loading of non-critical resources until they are needed, improving initial page load time. In JavaScript, you can lazy load modules, images, and components.</p>
+<pre>
+<span class="comment">// Dynamic import — lazy load JS module</span>
+button.addEventListener('click', async () => {
+  const { openModal } = await import('./modal.js');
+  openModal(); <span class="comment">// module only loaded on click</span>
+});
+
+<span class="comment">// React lazy loading</span>
+const LazyComponent = React.lazy(() => import('./HeavyComponent'));
+
+function App() {
+  return (
+    &lt;React.Suspense fallback={&lt;Loading /&gt;}&gt;
+      &lt;LazyComponent /&gt;
+    &lt;/React.Suspense&gt;
+  );
+}
+
+<span class="comment">// Lazy load images with IntersectionObserver</span>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.src = entry.target.dataset.src;
+      observer.unobserve(entry.target);
+    }
+  });
+});
+document.querySelectorAll('img[data-src]').forEach(img => observer.observe(img));
+
+<span class="comment">// HTML native lazy loading</span>
+// &lt;img src="..." loading="lazy" /&gt;
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">72</span> What is tree shaking?</div>
+  <div class="answer">
+    <p>Tree shaking is a form of dead code elimination. When you bundle JavaScript with tools like Webpack or Rollup, unused exports from ES modules are automatically removed from the final bundle. It's called "tree shaking" because you shake the dependency tree to make dead leaves (unused code) fall off.</p>
+<pre>
+<span class="comment">// utils.js — exports multiple functions</span>
+export const add = (a, b) => a + b;
+export const subtract = (a, b) => a - b;
+export const multiply = (a, b) => a * b; <span class="comment">// ← not used anywhere</span>
+
+<span class="comment">// main.js — only imports what it needs</span>
+import { add, subtract } from './utils.js';
+<span class="comment">// multiply is never imported → tree shaker removes it from bundle!</span>
+
+<span class="comment">// Requirements for tree shaking to work:</span>
+<span class="comment">// ✅ Must use ES Modules (import/export) — NOT CommonJS (require)</span>
+<span class="comment">// ✅ Module must be "side-effect free" in package.json: "sideEffects": false</span>
+<span class="comment">// ✅ Build tool must support it (Webpack 4+, Rollup, Vite)</span>
+
+<span class="comment">// Bad — defeats tree shaking</span>
+import * as utils from './utils'; <span class="comment">// imports everything</span>
+import _ from 'lodash';           <span class="comment">// imports entire lodash!</span>
+
+<span class="comment">// Good</span>
+import { debounce } from 'lodash-es'; <span class="comment">// or import debounce from 'lodash/debounce'</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">73</span> What is code splitting?</div>
+  <div class="answer">
+    <p>Code splitting breaks your JavaScript bundle into smaller chunks that can be loaded on demand. Instead of loading the entire application upfront, you load what's needed for the current page/route. This dramatically improves initial load time.</p>
+<pre>
+<span class="comment">// Webpack/Vite automatically splits on dynamic import</span>
+<span class="comment">// Route-based code splitting in React Router:</span>
+import { lazy, Suspense } from 'react';
+import { Routes, Route } from 'react-router-dom';
+
+const Home = lazy(() => import('./pages/Home'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const Settings = lazy(() => import('./pages/Settings'));
+
+function App() {
+  return (
+    &lt;Suspense fallback={&lt;PageLoader /&gt;}&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/dashboard" element={&lt;Dashboard /&gt;} /&gt;
+        &lt;Route path="/settings" element={&lt;Settings /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/Suspense&gt;
+  );
+}
+<span class="comment">// Each page is its own bundle, only loaded when visited</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">74</span> What is the Observer pattern?</div>
+  <div class="answer">
+    <p>The Observer pattern defines a one-to-many dependency between objects so that when one object (the subject/publisher) changes state, all its dependents (observers/subscribers) are notified automatically. It's also called the Publish-Subscribe (PubSub) pattern.</p>
+<pre>
+class EventEmitter {
+  constructor() {
+    this.events = {};
+  }
+
+  on(event, listener) {
+    if (!this.events[event]) this.events[event] = [];
+    this.events[event].push(listener);
+    return this; <span class="comment">// chainable</span>
+  }
+
+  off(event, listener) {
+    this.events[event] = this.events[event]?.filter(l => l !== listener);
+  }
+
+  emit(event, ...args) {
+    this.events[event]?.forEach(listener => listener(...args));
+  }
+}
+
+const emitter = new EventEmitter();
+emitter.on('data', (data) => console.log('Received:', data));
+emitter.on('data', (data) => saveToDb(data));
+
+emitter.emit('data', { user: 'Alice' }); <span class="comment">// both listeners fire</span>
+<span class="comment">// This is how Node.js EventEmitter works!</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">75</span> What is the Singleton pattern?</div>
+  <div class="answer">
+    <p>The Singleton pattern ensures a class has only one instance and provides a global access point to it. Useful for things like configuration, database connections, or shared state.</p>
+<pre>
+class Config {
+  static #instance = null;
+  #settings = {};
+
+  constructor() {
+    if (Config.#instance) return Config.#instance; <span class="comment">// return existing</span>
+    Config.#instance = this;
+  }
+
+  set(key, value) { this.#settings[key] = value; return this; }
+  get(key) { return this.#settings[key]; }
+}
+
+const config1 = new Config();
+const config2 = new Config();
+console.log(config1 === config2); <span class="comment">// true — same instance!</span>
+
+config1.set('apiUrl', 'https://api.example.com');
+config2.get('apiUrl'); <span class="comment">// "https://api.example.com" — shared!</span>
+
+<span class="comment">// Module pattern also creates singletons naturally in ESM</span>
+<span class="comment">// because modules are cached after first import</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">76</span> What is the Factory pattern?</div>
+  <div class="answer">
+    <p>The Factory pattern provides a way to create objects without specifying the exact class. A factory function returns different types of objects based on input, hiding the creation logic from the caller.</p>
+<pre>
+function createUser(type, name) {
+  const baseUser = {
+    name,
+    createdAt: new Date(),
+    login() { console.log(`${this.name} logged in`); }
+  };
+
+  switch(type) {
+    case 'admin':
+      return { ...baseUser, role: 'admin', deleteUser() {} };
+    case 'moderator':
+      return { ...baseUser, role: 'moderator', banUser() {} };
+    default:
+      return { ...baseUser, role: 'user' };
+  }
+}
+
+const admin = createUser('admin', 'Alice');
+const user = createUser('user', 'Bob');
+<span class="comment">// Caller doesn't need to know how each type is created</span>
+
+<span class="comment">// Real-world: React component factories, API client factories</span>
+function createApiClient(baseURL) {
+  return {
+    get: (path) => fetch(baseURL + path),
+    post: (path, data) => fetch(baseURL + path, { method: 'POST', body: JSON.stringify(data) })
+  };
+}
+const api = createApiClient('https://api.example.com');
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">77</span> What is the difference between imperative and declarative programming?</div>
+  <div class="answer">
+    <p><b>Imperative programming</b> describes HOW to do something — you write step-by-step instructions. <b>Declarative programming</b> describes WHAT you want — you express the outcome without specifying all the steps. Modern JavaScript (and especially React) favors declarative style.</p>
+<pre>
+const numbers = [1, 2, 3, 4, 5];
+
+<span class="comment">// Imperative — HOW to do it (step by step)</span>
+const doubled = [];
+for (let i = 0; i &lt; numbers.length; i++) {
+  doubled.push(numbers[i] * 2);
+}
+
+<span class="comment">// Declarative — WHAT you want</span>
+const doubled = numbers.map(n => n * 2);
+
+<span class="comment">// Imperative DOM update</span>
+const el = document.createElement('p');
+el.className = 'message';
+el.textContent = isLoggedIn ? 'Welcome!' : 'Please login';
+container.appendChild(el);
+
+<span class="comment">// Declarative (React)</span>
+&lt;p className="message"&gt;
+  {isLoggedIn ? 'Welcome!' : 'Please login'}
+&lt;/p&gt;
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">78</span> What is a pure function?</div>
+  <div class="answer">
+    <p>A pure function has two properties: (1) Given the same inputs, it always returns the same output. (2) It has no side effects — it doesn't modify anything outside its scope (no mutating arguments, no API calls, no DOM manipulation, no logging).</p>
+<pre>
+<span class="comment">// Pure functions</span>
+const add = (a, b) => a + b;         <span class="comment">// ✅ always same result</span>
+const double = arr => arr.map(n => n * 2); <span class="comment">// ✅ creates new array</span>
+const greet = name => `Hello, ${name}`; <span class="comment">// ✅ no side effects</span>
+
+<span class="comment">// Impure functions</span>
+let count = 0;
+const increment = () => count++;  <span class="comment">// ❌ modifies external state</span>
+
+const getTime = () => Date.now(); <span class="comment">// ❌ different result each call</span>
+
+const addUser = (user) => {
+  db.save(user); <span class="comment">// ❌ side effect (I/O)</span>
+  return user;
+};
+
+<span class="comment">// Benefits of pure functions:</span>
+<span class="comment">// ✅ Easy to test (no mocking needed)</span>
+<span class="comment">// ✅ Easy to reason about</span>
+<span class="comment">// ✅ Safe to memoize</span>
+<span class="comment">// ✅ Safe to run in parallel</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">79</span> What are higher-order functions?</div>
+  <div class="answer">
+    <p>A higher-order function is a function that either (1) takes one or more functions as arguments, or (2) returns a function as its result. They're a fundamental concept in functional programming and are used all over JS.</p>
+<pre>
+<span class="comment">// Takes a function as argument</span>
+[1,2,3].map(n => n * 2);       <span class="comment">// map is a higher-order function</span>
+[1,2,3].filter(n => n > 1);    <span class="comment">// filter is a higher-order function</span>
+setTimeout(callback, 1000);    <span class="comment">// setTimeout is a higher-order function</span>
+
+<span class="comment">// Returns a function</span>
+function multiplier(factor) {
+  return (number) => number * factor; <span class="comment">// returns a function</span>
+}
+const triple = multiplier(3);
+triple(5); <span class="comment">// 15</span>
+
+<span class="comment">// Both — takes and returns a function</span>
+function withLogging(fn) {
+  return function(...args) {
+    console.log(`Calling ${fn.name} with`, args);
+    const result = fn(...args);
+    console.log(`Result:`, result);
+    return result;
+  };
+}
+
+const loggedAdd = withLogging(add);
+loggedAdd(2, 3); <span class="comment">// logs input and output, returns 5</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">80</span> What is the difference between synchronous and asynchronous iterators?</div>
+  <div class="answer">
+    <p>A regular (synchronous) iterator's <code>next()</code> returns a value immediately. An <b>async iterator's</b> <code>next()</code> returns a Promise. They're used with <code>for await...of</code> to process async data streams like paginated APIs, file streams, or WebSocket messages.</p>
+<pre>
+<span class="comment">// Async iterator — fetching paginated data</span>
+async function* fetchAllPages(url) {
+  let page = 1;
+  let hasMore = true;
+
+  while (hasMore) {
+    const res = await fetch(`${url}?page=${page}`);
+    const data = await res.json();
+    yield data.items;
+    hasMore = data.hasNextPage;
+    page++;
+  }
+}
+
+<span class="comment">// for await...of consumes async iterables</span>
+for await (const items of fetchAllPages('/api/products')) {
+  items.forEach(item => console.log(item.name));
+}
+
+<span class="comment">// Stream reading (Node.js)</span>
+const stream = fs.createReadStream('large-file.txt');
+for await (const chunk of stream) {
+  processChunk(chunk);
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">81</span> What is the module pattern in JavaScript?</div>
+  <div class="answer">
+    <p>The module pattern uses an immediately invoked function expression (IIFE) to create private scope and expose only what you want publicly. It's the pre-ES6 way of creating encapsulated modules.</p>
+<pre>
+<span class="comment">// IIFE Module Pattern</span>
+const counter = (function() {
+  let _count = 0; <span class="comment">// private variable</span>
+
+  function _validate(n) { <span class="comment">// private function</span>
+    return typeof n === 'number';
+  }
+
+  return { <span class="comment">// public API</span>
+    increment(n = 1) {
+      if (_validate(n)) _count += n;
+    },
+    decrement(n = 1) {
+      if (_validate(n)) _count -= n;
+    },
+    getCount() { return _count; },
+    reset() { _count = 0; }
+  };
+})();
+
+counter.increment(5);
+counter.getCount(); <span class="comment">// 5</span>
+counter._count;     <span class="comment">// undefined — truly private!</span>
+</pre>
+    <p>Today we use ES Modules instead, but understanding IIFE patterns is still important for reading older codebases.</p>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">82</span> What is tail call optimization?</div>
+  <div class="answer">
+    <p>Tail call optimization (TCO) is when the compiler/engine optimizes a recursive function where the recursive call is the last operation (a "tail call"), reusing the stack frame instead of creating a new one. This prevents stack overflow for deep recursion.</p>
+<pre>
+<span class="comment">// Regular recursion — NOT tail-call optimizable</span>
+function factorial(n) {
+  if (n <= 1) return 1;
+  return n * factorial(n - 1); <span class="comment">// multiply happens AFTER recursive call</span>
+}
+<span class="comment">// factorial(10000) → Stack Overflow!</span>
+
+<span class="comment">// Tail-recursive version — recursive call is the LAST thing</span>
+function factorialTCO(n, acc = 1) {
+  if (n <= 1) return acc;
+  return factorialTCO(n - 1, n * acc); <span class="comment">// recursive call is last</span>
+}
+
+<span class="comment">// Note: TCO is not widely supported in browsers (only strict mode Safari)</span>
+<span class="comment">// In practice, use iteration for performance-critical code:</span>
+function factorialIterative(n) {
+  let result = 1;
+  for (let i = 2; i &lt;= n; i++) result *= i;
+  return result;
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">83</span> What is the difference between microtasks and macrotasks?</div>
+  <div class="answer">
+    <p>JavaScript's event loop processes tasks in a specific priority order. <b>Macrotasks</b> (or just "tasks") include: setTimeout, setInterval, I/O, UI rendering, script execution. <b>Microtasks</b> have higher priority and include: Promise callbacks (.then/.catch), queueMicrotask, MutationObserver. The microtask queue is completely drained after every macrotask, before the next macrotask runs.</p>
+<pre>
+console.log("1 - Script start"); <span class="comment">// synchronous</span>
+
+setTimeout(() => console.log("5 - setTimeout"), 0); <span class="comment">// macrotask</span>
+
+Promise.resolve()
+  .then(() => console.log("3 - Promise 1"))  <span class="comment">// microtask</span>
+  .then(() => console.log("4 - Promise 2")); <span class="comment">// microtask</span>
+
+queueMicrotask(() => console.log("2 - queueMicrotask")); <span class="comment">// microtask</span>
+
+console.log("?? - Script end"); <span class="comment">// synchronous</span>
+
+<span class="comment">// Output: 1, ??, 2, 3, 4, 5</span>
+<span class="comment">// Synchronous first → all microtasks → macrotasks</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">84</span> What is memory management and garbage collection in JavaScript?</div>
+  <div class="answer">
+    <p>JavaScript automatically manages memory. When you create variables, functions, or objects, memory is allocated. When those things are no longer reachable (no references pointing to them), the garbage collector reclaims that memory. The main algorithm is <b>mark-and-sweep</b>.</p>
+<pre>
+<span class="comment">// Memory is automatically freed when references are gone</span>
+function createUser() {
+  const user = { name: "Alice", data: new Array(1000000) };
+  return user.name; <span class="comment">// user object becomes unreachable after return</span>
+}
+<span class="comment">// user object is garbage collected after function returns</span>
+
+<span class="comment">// Memory leaks — when you accidentally keep references</span>
+
+<span class="comment">// 1. Global variables (accidentally)</span>
+function leak() {
+  leaked = "I'm global now!"; <span class="comment">// no var/let/const — becomes global!</span>
+}
+
+<span class="comment">// 2. Detached DOM nodes</span>
+let btn = document.querySelector('button');
+btn.addEventListener('click', handler);
+btn.remove(); <span class="comment">// removed from DOM but still referenced!</span>
+btn = null;   <span class="comment">// ✅ release reference</span>
+
+<span class="comment">// 3. Forgotten intervals</span>
+const timer = setInterval(doSomething, 1000);
+<span class="comment">// Always clear when no longer needed:</span>
+clearInterval(timer);
+
+<span class="comment">// 4. Closures holding large data</span>
+function createClosure() {
+  const bigData = new Array(1000000);
+  return () => bigData.length; <span class="comment">// bigData stays alive as long as closure does</span>
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">85</span> What is a Web Worker?</div>
+  <div class="answer">
+    <p>A Web Worker lets you run JavaScript in a background thread, separate from the main UI thread. This prevents heavy computations from blocking the UI and making the page unresponsive. Workers can't access the DOM — they communicate with the main thread via message passing.</p>
+<pre>
+<span class="comment">// main.js — create and communicate with worker</span>
+const worker = new Worker('worker.js');
+
+worker.postMessage({ data: largeArray }); <span class="comment">// send to worker</span>
+
+worker.onmessage = (event) => {
+  console.log('Result from worker:', event.data);
+  displayResult(event.data.result);
+};
+
+worker.onerror = (err) => console.error(err);
+
+<span class="comment">// Terminate when done</span>
+worker.terminate();
+
+<span class="comment">// worker.js — runs in background thread</span>
+self.onmessage = (event) => {
+  const { data } = event.data;
+
+  <span class="comment">// Heavy computation (won't block main thread!)</span>
+  const result = data.reduce((sum, n) => sum + heavyCalculation(n), 0);
+
+  self.postMessage({ result }); <span class="comment">// send back to main</span>
+};
+</pre>
+    <div class="followup"><strong>🔁 Follow-up: What is a SharedArrayBuffer?</strong> It allows sharing memory directly between the main thread and workers without copying, which is faster for large data — but requires specific security headers (COOP/COEP).</div>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">86</span> What is the difference between task queue and microtask queue?</div>
+  <div class="answer">
+    <p>This is essentially the same as Q83 (microtasks vs macrotasks) but let me explain the queue mechanics more deeply. The event loop has two queues. The <b>task queue (macrotask queue)</b> holds macrotasks. The <b>microtask queue</b> holds microtasks. After each macrotask completes, the event loop empties the entire microtask queue before pulling the next macrotask.</p>
+<pre>
+<span class="comment">// Demonstration of queue ordering</span>
+const log = [];
+
+setTimeout(() => log.push('macro 1'), 0);
+setTimeout(() => log.push('macro 2'), 0);
+
+Promise.resolve()
+  .then(() => { log.push('micro 1'); })
+  .then(() => { log.push('micro 2'); });
+
+Promise.resolve().then(() => { log.push('micro 3'); });
+
+<span class="comment">// After current synchronous code:</span>
+<span class="comment">// Microtask queue: [micro 1, micro 2, micro 3]</span>
+<span class="comment">// Task queue: [macro 1, macro 2]</span>
+
+<span class="comment">// Execution order: micro 1 → micro 2 → micro 3 → macro 1 → macro 2</span>
+<span class="comment">// All microtasks drain before ANY macrotask runs</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">87</span> What is the AbortController and how do you use it?</div>
+  <div class="answer">
+    <p><code>AbortController</code> lets you cancel ongoing fetch requests or any other operation that supports the AbortSignal interface. This is essential for preventing memory leaks in React when a component unmounts while a fetch is in progress.</p>
+<pre>
+<span class="comment">// Basic usage</span>
+const controller = new AbortController();
+const { signal } = controller;
+
+fetch('/api/data', { signal })
+  .then(res => res.json())
+  .then(data => console.log(data))
+  .catch(err => {
+    if (err.name === 'AbortError') {
+      console.log('Fetch was cancelled');
+    } else {
+      console.error(err);
+    }
+  });
+
+<span class="comment">// Cancel it</span>
+controller.abort();
+
+<span class="comment">// React use case — cancel on unmount</span>
+useEffect(() => {
+  const controller = new AbortController();
+
+  async function fetchData() {
+    try {
+      const res = await fetch('/api/user', { signal: controller.signal });
+      const data = await res.json();
+      setUser(data);
+    } catch (err) {
+      if (err.name !== 'AbortError') setError(err);
+    }
+  }
+
+  fetchData();
+
+  return () => controller.abort(); <span class="comment">// cleanup on unmount</span>
+}, []);
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">88</span> What is JSON and how do you use it in JavaScript?</div>
+  <div class="answer">
+    <p>JSON (JavaScript Object Notation) is a lightweight data-interchange format. It's a string that represents data. In JavaScript, you use <code>JSON.stringify()</code> to convert an object to JSON string, and <code>JSON.parse()</code> to convert JSON string back to an object.</p>
+<pre>
+const user = { name: "Alice", age: 25, active: true };
+
+<span class="comment">// Object → JSON string</span>
+const jsonStr = JSON.stringify(user);
+<span class="comment">// '{"name":"Alice","age":25,"active":true}'</span>
+
+<span class="comment">// Formatted with indentation</span>
+JSON.stringify(user, null, 2);
+
+<span class="comment">// JSON string → Object</span>
+const parsed = JSON.parse(jsonStr);
+
+<span class="comment">// Gotchas:</span>
+JSON.stringify(undefined); <span class="comment">// undefined (not serializable)</span>
+JSON.stringify({ fn: () => {} }); <span class="comment">// '{}' — functions ignored</span>
+JSON.stringify({ date: new Date() }); <span class="comment">// date becomes string</span>
+
+<span class="comment">// Replacer function</span>
+JSON.stringify(user, ['name', 'age']); <span class="comment">// only include these keys</span>
+
+<span class="comment">// Reviver function</span>
+JSON.parse(jsonStr, (key, value) => {
+  if (key === 'age') return value + 1; <span class="comment">// transform during parse</span>
+  return value;
+});
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">89</span> What is the Reflect API?</div>
+  <div class="answer">
+    <p>The <code>Reflect</code> object provides methods for interceptable JavaScript operations — the same operations that Proxy traps intercept. It's a companion to <code>Proxy</code> and provides default behavior for proxy traps, making it easier to write handlers.</p>
+<pre>
+<span class="comment">// Reflect methods mirror Proxy trap names</span>
+Reflect.get(target, prop);          <span class="comment">// like target[prop]</span>
+Reflect.set(target, prop, value);   <span class="comment">// like target[prop] = value</span>
+Reflect.has(target, prop);          <span class="comment">// like 'prop' in target</span>
+Reflect.deleteProperty(target, prop); <span class="comment">// like delete target[prop]</span>
+Reflect.ownKeys(target);            <span class="comment">// all own keys including Symbols</span>
+
+<span class="comment">// Best practice: use Reflect in Proxy handlers for default behavior</span>
+const proxy = new Proxy(target, {
+  get(target, prop, receiver) {
+    console.log(`Getting ${prop}`);
+    return Reflect.get(target, prop, receiver); <span class="comment">// delegate to default</span>
+  },
+  set(target, prop, value, receiver) {
+    console.log(`Setting ${prop} = ${value}`);
+    return Reflect.set(target, prop, value, receiver); <span class="comment">// delegate</span>
+  }
+});
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">90</span> What are tagged template literals?</div>
+  <div class="answer">
+    <p>Tagged templates let you parse template literals with a function. The tag function receives the raw strings and all the interpolated values, letting you process the template however you want. This is how libraries like styled-components and GraphQL's gql work.</p>
+<pre>
+function highlight(strings, ...values) {
+  return strings.reduce((result, str, i) => {
+    const value = values[i - 1];
+    return result + `&lt;mark&gt;${value}&lt;/mark&gt;` + str;
+  });
+}
+
+const name = "Alice";
+const score = 95;
+const msg = highlight`${name} scored ${score} on the test`;
+<span class="comment">// "&lt;mark&gt;Alice&lt;/mark&gt; scored &lt;mark&gt;95&lt;/mark&gt; on the test"</span>
+
+<span class="comment">// SQL tagged template (safe parameterized queries)</span>
+function sql(strings, ...params) {
+  return {
+    text: strings.join('$' + params.map((_, i) => i + 1).join(', $')),
+    values: params
+  };
+}
+const query = sql`SELECT * FROM users WHERE id = ${userId} AND role = ${role}`;
+
+<span class="comment">// Real-world: styled-components</span>
+const Button = styled.button`
+  background: ${props => props.primary ? 'blue' : 'white'};
+  padding: 8px 16px;
+`;
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">91</span> What are the different ways to clone an object?</div>
+  <div class="answer">
+    <p>There are multiple ways to copy objects in JavaScript, each with different trade-offs regarding depth, performance, and what types they handle.</p>
+<pre>
+const original = {
+  name: "Alice",
+  age: 25,
+  address: { city: "Delhi" },
+  scores: [90, 85, 92],
+  greet: function() { return "hello"; }
+};
+
+<span class="comment">// 1. Spread — shallow copy</span>
+const spread = { ...original };
+
+<span class="comment">// 2. Object.assign — shallow copy</span>
+const assigned = Object.assign({}, original);
+
+<span class="comment">// 3. JSON — deep copy (loses functions, Date, undefined, Symbol)</span>
+const json = JSON.parse(JSON.stringify(original));
+<span class="comment">// json.greet is gone!</span>
+
+<span class="comment">// 4. structuredClone — deep copy (modern, recommended)</span>
+const structured = structuredClone(original);
+<span class="comment">// handles Date, RegExp, ArrayBuffer, but NOT functions</span>
+
+<span class="comment">// 5. Lodash cloneDeep — handles everything</span>
+const lodash = _.cloneDeep(original);
+
+<span class="comment">// 6. Custom recursive clone</span>
+function deepClone(obj) {
+  if (obj === null || typeof obj !== 'object') return obj;
+  if (Array.isArray(obj)) return obj.map(deepClone);
+  return Object.fromEntries(
+    Object.entries(obj).map(([k, v]) => [k, deepClone(v)])
+  );
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">92</span> What is function composition?</div>
+  <div class="answer">
+    <p>Function composition is combining two or more functions to produce a new function. The output of one function becomes the input of the next. It's a core concept in functional programming.</p>
+<pre>
+<span class="comment">// Manual composition</span>
+const double = x => x * 2;
+const addTen = x => x + 10;
+const square = x => x * x;
+
+const result = square(addTen(double(5)));
+<span class="comment">// double(5) = 10, addTen(10) = 20, square(20) = 400</span>
+
+<span class="comment">// compose — right to left (mathematical order)</span>
+const compose = (...fns) => x => fns.reduceRight((acc, fn) => fn(acc), x);
+const transform = compose(square, addTen, double);
+transform(5); <span class="comment">// 400 — same as above</span>
+
+<span class="comment">// pipe — left to right (easier to read)</span>
+const pipe = (...fns) => x => fns.reduce((acc, fn) => fn(acc), x);
+const transform2 = pipe(double, addTen, square);
+transform2(5); <span class="comment">// 400</span>
+
+<span class="comment">// Real-world: data transformation pipeline</span>
+const processUsers = pipe(
+  users => users.filter(u => u.active),
+  users => users.map(u => ({ ...u, name: u.name.toUpperCase() })),
+  users => users.sort((a, b) => a.name.localeCompare(b.name))
+);
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">93</span> What is IIFE (Immediately Invoked Function Expression)?</div>
+  <div class="answer">
+    <p>An IIFE is a function that is defined and called immediately. It creates its own scope, preventing variables from polluting the global scope. It was very commonly used before ES modules existed.</p>
+<pre>
+<span class="comment">// Basic IIFE</span>
+(function() {
+  const localVar = "I'm private";
+  console.log("IIFE runs immediately!");
+})();
+<span class="comment">// localVar doesn't exist outside</span>
+
+<span class="comment">// Arrow function IIFE</span>
+(() => {
+  const setup = "Setup code here";
+  initializeApp();
+})();
+
+<span class="comment">// IIFE with parameters</span>
+(function(global, factory) {
+  factory(global);
+})(window, function(window) {
+  <span class="comment">// Library code here</span>
+});
+
+<span class="comment">// IIFE with return value</span>
+const config = (() => {
+  const env = process.env.NODE_ENV;
+  return {
+    apiUrl: env === 'production' ? 'https://api.prod.com' : 'http://localhost:3000',
+    debug: env !== 'production'
+  };
+})();
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">94</span> What is the difference between Array.from() and the spread operator for creating arrays?</div>
+  <div class="answer">
+    <p>Both can create arrays from iterables, but <code>Array.from()</code> is more powerful — it accepts a second argument (a mapping function) and can handle array-like objects (things with a <code>length</code> property but not iterable).</p>
+<pre>
+<span class="comment">// Array.from() — can take array-like objects AND iterables</span>
+Array.from("hello");         <span class="comment">// ['h','e','l','l','o']</span>
+Array.from(new Set([1,2,3])); <span class="comment">// [1, 2, 3]</span>
+Array.from({ length: 5 }, (_, i) => i); <span class="comment">// [0, 1, 2, 3, 4]</span>
+Array.from({ length: 3 }, () => "🎉"); <span class="comment">// ["🎉","🎉","🎉"]</span>
+
+<span class="comment">// DOM NodeList (array-like, not truly iterable in old browsers)</span>
+Array.from(document.querySelectorAll('div')); <span class="comment">// ✅ always works</span>
+[...document.querySelectorAll('div')];         <span class="comment">// ✅ modern browsers</span>
+
+<span class="comment">// Spread — only works on true iterables</span>
+[..."hello"];     <span class="comment">// ['h','e','l','l','o']</span>
+[...new Set([1,2,3])]; <span class="comment">// [1, 2, 3]</span>
+[...{ length: 5 }]; <span class="comment">// ❌ TypeError — not iterable</span>
+
+<span class="comment">// Create array of N items</span>
+Array.from({ length: 10 }, (_, i) => i * 2); <span class="comment">// [0,2,4,6,8,10,12,14,16,18]</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">95</span> What is the difference between window and document?</div>
+  <div class="answer">
+    <p><code>window</code> is the global browser object — it represents the browser window/tab and is the global scope in browsers. <code>document</code> is a property of window that represents the HTML document currently loaded. All global variables and functions are properties of window.</p>
+<pre>
+<span class="comment">// window — global browser environment</span>
+window.innerWidth;  <span class="comment">// browser viewport width</span>
+window.location;    <span class="comment">// URL, href, search, hash</span>
+window.history;     <span class="comment">// browser history</span>
+window.navigator;   <span class="comment">// browser/device info</span>
+window.alert("Hi"); <span class="comment">// same as just alert("Hi")</span>
+window.setTimeout;  <span class="comment">// same as setTimeout</span>
+
+<span class="comment">// All globals are on window</span>
+var x = 5;
+window.x; <span class="comment">// 5 (but not let/const)</span>
+
+<span class="comment">// document — the HTML document</span>
+document.querySelector('.btn');
+document.getElementById('app');
+document.createElement('div');
+document.title = "New Title";
+document.body;
+document.head;
+document.cookie;
+
+<span class="comment">// document is part of window</span>
+window.document === document; <span class="comment">// true</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">96</span> What is the difference between deep linking and routing in SPAs?</div>
+  <div class="answer">
+    <p>In a Single Page Application (SPA), <b>routing</b> is client-side navigation — JavaScript handles changing the content based on the URL without page reloads. <b>Deep linking</b> refers to the ability to link directly to a specific route/page within the SPA, even on first load. SPAs need server-side configuration to support deep linking — the server must return the same HTML for all routes.</p>
+<pre>
+<span class="comment">// Client-side routing (React Router)</span>
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+
+function App() {
+  return (
+    &lt;BrowserRouter&gt;
+      &lt;Routes&gt;
+        &lt;Route path="/" element={&lt;Home /&gt;} /&gt;
+        &lt;Route path="/products" element={&lt;Products /&gt;} /&gt;
+        &lt;Route path="/products/:id" element={&lt;ProductDetail /&gt;} /&gt;
+      &lt;/Routes&gt;
+    &lt;/BrowserRouter&gt;
+  );
+}
+
+<span class="comment">// Two history modes:</span>
+<span class="comment">// 1. HTML5 History API (BrowserRouter) — /products/123</span>
+<span class="comment">//    Server must redirect all requests to index.html</span>
+<span class="comment">// 2. Hash-based (HashRouter) — /#/products/123</span>
+<span class="comment">//    Works without server config (hash is client-only)</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">97</span> What is the Prototype chain and how does property lookup work?</div>
+  <div class="answer">
+    <p>When you access a property on an object, JavaScript first looks at the object's own properties. If not found, it looks at the prototype (the object's <code>[[Prototype]]</code>). If still not found, it goes up the chain until it reaches <code>Object.prototype</code>, and then returns <code>undefined</code>.</p>
+<pre>
+function Dog(name) { this.name = name; }
+Dog.prototype.speak = function() { return `${this.name} says woof`; };
+Dog.prototype.breathe = function() { return "breathing"; };
+
+const rex = new Dog("Rex");
+
+<span class="comment">// Property lookup chain for rex.speak():</span>
+<span class="comment">// 1. Check rex (own properties): { name: "Rex" } — no 'speak'</span>
+<span class="comment">// 2. Check Dog.prototype: { speak: fn, breathe: fn } — FOUND!</span>
+
+<span class="comment">// Lookup chain for rex.toString():</span>
+<span class="comment">// 1. rex — no toString</span>
+<span class="comment">// 2. Dog.prototype — no toString</span>
+<span class="comment">// 3. Object.prototype — FOUND! toString is here</span>
+
+<span class="comment">// Lookup chain for rex.nonExistent:</span>
+<span class="comment">// 1. rex → 2. Dog.prototype → 3. Object.prototype → 4. null → undefined</span>
+
+rex.hasOwnProperty('name');  <span class="comment">// true — own property</span>
+rex.hasOwnProperty('speak'); <span class="comment">// false — on prototype</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">98</span> What are design patterns you commonly use in JavaScript?</div>
+  <div class="answer">
+    <p>Great interview question to show maturity. Beyond the classics, in modern frontend work I commonly use:</p>
+<pre>
+<span class="comment">// 1. Module Pattern (ES6 modules) — encapsulation</span>
+export const userService = {
+  getUser: (id) => fetch(`/api/users/${id}`),
+  createUser: (data) => fetch('/api/users', { method: 'POST' })
+};
+
+<span class="comment">// 2. Observer / Pub-Sub — event systems</span>
+const store = createStore(reducer); <span class="comment">// Redux is observer pattern</span>
+
+<span class="comment">// 3. Strategy Pattern — swap algorithms</span>
+const sorters = {
+  bubble: (arr) => { /* ... */ },
+  quick: (arr) => { /* ... */ },
+  merge: (arr) => { /* ... */ }
+};
+function sortData(data, strategy = 'quick') {
+  return sorters[strategy](data);
+}
+
+<span class="comment">// 4. Decorator Pattern — add behavior</span>
+function withAuth(fn) {
+  return async function(...args) {
+    if (!isAuthenticated()) throw new Error('Not authenticated');
+    return fn(...args);
+  };
+}
+const secureDeleteUser = withAuth(deleteUser);
+
+<span class="comment">// 5. Proxy Pattern — intercept operations</span>
+<span class="comment">// 6. Factory Pattern — create objects</span>
+<span class="comment">// 7. Singleton — shared instances</span>
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">99</span> What is the difference between compile-time and runtime errors?</div>
+  <div class="answer">
+    <p><b>Compile-time errors</b> (or parse-time errors) are caught before code executes — syntax errors that prevent the JS engine from even parsing the code. <b>Runtime errors</b> occur while the code is executing — the code was syntactically valid, but something went wrong during execution.</p>
+<pre>
+<span class="comment">// Compile-time / SyntaxError — caught immediately</span>
+const x = ; <span class="comment">// SyntaxError: Unexpected token ';'</span>
+function() {} <span class="comment">// SyntaxError: Function statements require a name</span>
+if (true { }  <span class="comment">// SyntaxError: Missing ) after condition</span>
+<span class="comment">// Code CANNOT run at all if there's a syntax error</span>
+
+<span class="comment">// Runtime errors — code runs, then fails</span>
+null.property;    <span class="comment">// TypeError: Cannot read property of null</span>
+undeclaredVar;    <span class="comment">// ReferenceError: undeclaredVar is not defined</span>
+decodeURI('%');   <span class="comment">// URIError: URI malformed</span>
+
+<span class="comment">// TypeScript helps catch type errors at "compile" time:</span>
+function add(a: number, b: number) { return a + b; }
+add("hello", 5); <span class="comment">// TS Error — caught before runtime</span>
+
+<span class="comment">// Handle runtime errors gracefully:</span>
+try {
+  riskyOperation();
+} catch (e) {
+  if (e instanceof TypeError) { /* handle */ }
+  else if (e instanceof RangeError) { /* handle */ }
+}
+</pre>
+  </div>
+</div>
+
+<div class="qa-card">
+  <div class="question"><span class="qnum">100</span> How would you optimize a slow JavaScript application?</div>
+  <div class="answer">
+    <p>This is a broad question and I love it — it shows thinking in systems. I'd approach it in layers:</p>
+<pre>
+<span class="comment">// 1. MEASURE FIRST — don't optimize blindly</span>
+<span class="comment">// Use Chrome DevTools → Performance tab</span>
+<span class="comment">// Use Lighthouse for overall audit</span>
+console.time('operation');
+doHeavyThing();
+console.timeEnd('operation');
+
+<span class="comment">// 2. REDUCE BUNDLE SIZE</span>
+<span class="comment">// Tree shaking, code splitting, lazy loading</span>
+const HeavyComponent = React.lazy(() => import('./Heavy'));
+
+<span class="comment">// 3. AVOID UNNECESSARY RE-RENDERS (React)</span>
+const MemoizedComp = React.memo(MyComponent);
+const memoValue = useMemo(() => expensiveCalc(data), [data]);
+const memoCallback = useCallback(() => handler(), [dep]);
+
+<span class="comment">// 4. EFFICIENT DOM MANIPULATION</span>
+<span class="comment">// Batch DOM reads and writes (avoid layout thrashing)</span>
+const heights = elements.map(el => el.offsetHeight); <span class="comment">// batch reads</span>
+elements.forEach((el, i) => el.style.height = heights[i] + 'px'); <span class="comment">// then writes</span>
+
+<span class="comment">// 5. DEBOUNCE/THROTTLE expensive event handlers</span>
+window.addEventListener('scroll', throttle(handleScroll, 100));
+searchInput.addEventListener('input', debounce(search, 300));
+
+<span class="comment">// 6. VIRTUALIZE LONG LISTS</span>
+<span class="comment">// Only render visible items — react-window, react-virtualized</span>
+
+<span class="comment">// 7. USE WEB WORKERS for heavy computation</span>
+const worker = new Worker('./heavy-task.js');
+
+<span class="comment">// 8. CACHE with memoization and service workers</span>
+
+<span class="comment">// 9. ASSET OPTIMIZATION</span>
+<span class="comment">// Compress images, use WebP, serve correct sizes</span>
+<span class="comment">// Use CDN for static assets</span>
+</pre>
+    <div class="tip"><strong>💡 Golden rule:</strong> Always profile before optimizing. Premature optimization is the root of all evil. Know your bottleneck first — is it JS execution, layout/paint, network, or memory?</div>
+  </div>
+</div>
+
+<div style="background: linear-gradient(135deg, #0f3460, #16213e); color: white; padding: 30px; border-radius: 12px; margin-top: 30px; text-align: center;">
+  <h2 style="font-size: 22px; margin-bottom: 10px;">🎯 You're Ready!</h2>
+  <p style="opacity: 0.85; font-size: 15px;">These 100 questions cover the most frequently asked JavaScript interview topics for 1–2 year experience level. Focus on understanding the concepts, not memorizing — interviewers appreciate reasoning over rote answers. Good luck!</p>
+</div>
+
+</body>
+</html>
